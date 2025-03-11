@@ -9,5 +9,6 @@
 
     <modules>
         <module>class-1</module>
+        <module>class-2</module>
     </modules>
 </project>
