@@ -1,10 +1,10 @@
 package edu.itba.class1.exchange;
 
+import java.util.Map;
+
 import edu.itba.class1.exchange.http.HttpClient;
 import edu.itba.class1.exchange.http.HttpRequest;
 import lombok.RequiredArgsConstructor;
-
-import java.util.Map;
 
 @RequiredArgsConstructor
 public class CurrencyConverter {

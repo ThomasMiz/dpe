@@ -1,8 +1,8 @@
 package edu.itba.class1.exchange;
 
-import lombok.Setter;
-
 import java.util.Map;
+
+import lombok.Setter;
 
 @Setter
 class ExchangeRateResponse {
