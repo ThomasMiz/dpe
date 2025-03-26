@@ -10,5 +10,6 @@
   <modules>
     <module>class-1</module>
     <module>class-2</module>
+    <module>class-3</module>
   </modules>
 </project>
