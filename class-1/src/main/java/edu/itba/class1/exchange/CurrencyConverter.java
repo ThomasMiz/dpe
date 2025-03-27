@@ -1,33 +1,43 @@
 package edu.itba.class1.exchange;
 
-import java.util.Map;
-
 import edu.itba.class1.exchange.http.HttpClient;
 import edu.itba.class1.exchange.http.HttpRequest;
 import lombok.RequiredArgsConstructor;
 
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 @RequiredArgsConstructor
 public class CurrencyConverter {
-	private final HttpClient httpClient;
+    private final HttpClient httpClient;
 
-	public double convert(final String fromCurrency, final String toCurrency, final double amount) {
-		final var exchangeRate = this.getExchangeRate(fromCurrency, toCurrency);
-		return this.makeConversion(exchangeRate.getExchange(toCurrency), amount);
-	}
+    public double convert(final String fromCurrency, final String toCurrency, final double amount) {
+        return convert(fromCurrency, Set.of(toCurrency), amount).get(toCurrency);
+    }
 
-	private ExchangeRateResponse getExchangeRate(final String fromCurrency, final String toCurrency) {
-		final var response = this.httpClient
-				.get(HttpRequest.<ExchangeRateResponse>builder().endpoint("https://api.freecurrencyapi.com/v1/latest")
-						.headers(Map.of("accept", "application/json", "apikey",
-								"fca_live_tMQ4oYRmk8T587mrTdOFbTREYXjqCLRkXwJUS4C6"))
-						.params(Map.of("base_currency", fromCurrency, "currencies", toCurrency))
-						.responseType(ExchangeRateResponse.class).onError(ExchangeRateResponse.empty()).build());
+    public Map<String, Double> convert(final String fromCurrency, final Set<String> toCurrencies, final double amount) {
+        final var exchangeRate = this.getExchangeRate(fromCurrency, toCurrencies);
 
-		return response.data();
-	}
+        return toCurrencies.stream().collect(Collectors.toMap(
+                c -> c,
+                c -> makeConversion(exchangeRate.getExchange(c), amount)
+        ));
+    }
 
-	private double makeConversion(final double exchangeRate, final double amount) {
-		return amount * exchangeRate;
-	}
+    private ExchangeRateResponse getExchangeRate(final String fromCurrency, final Set<String> toCurrencies) {
+        String currenciesCsv = String.join(",", toCurrencies);
+        final var response = this.httpClient
+                .get(HttpRequest.<ExchangeRateResponse>builder().endpoint("https://api.freecurrencyapi.com/v1/latest")
+                        .headers(Map.of("accept", "application/json", "apikey",
+                                "fca_live_tMQ4oYRmk8T587mrTdOFbTREYXjqCLRkXwJUS4C6"))
+                        .params(Map.of("base_currency", fromCurrency, "currencies", currenciesCsv))
+                        .responseType(ExchangeRateResponse.class).onError(ExchangeRateResponse.empty()).build());
 
+        return response.data();
+    }
+
+    private double makeConversion(final double exchangeRate, final double amount) {
+        return amount * exchangeRate;
+    }
 }

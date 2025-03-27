@@ -8,18 +8,18 @@ import java.util.Map;
 @Setter
 @AllArgsConstructor
 class ExchangeRateResponse {
-	private Map<String, Double> data;
+    private Map<String, Double> data;
 
-	public static ExchangeRateResponse empty() {
-		return new ExchangeRateResponse(Map.of()) {
-			@Override
-			public double getExchange(String toCurrency) {
-				return 0;
-			}
-		};
-	}
+    public static ExchangeRateResponse empty() {
+        return new ExchangeRateResponse(Map.of()) {
+            @Override
+            public double getExchange(String toCurrency) {
+                return 0;
+            }
+        };
+    }
 
-	public double getExchange(final String toCurrency) {
-		return this.data.get(toCurrency);
-	}
+    public double getExchange(final String toCurrency) {
+        return this.data.get(toCurrency);
+    }
 }
