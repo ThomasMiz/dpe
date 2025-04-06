@@ -1,0 +1,11 @@
+package edu.itba.class1.exchange.domain;
+
+import java.util.Map;
+import java.util.Set;
+
+public interface CurrencyConverter {
+
+    MonetaryValue convert(final CurrencyType fromCurrency, final CurrencyType toCurrency, final MonetaryValue amount);
+
+    Map<CurrencyType, MonetaryValue> convert(final CurrencyType fromCurrency, final Set<CurrencyType> toCurrencies, final MonetaryValue amount);
+}

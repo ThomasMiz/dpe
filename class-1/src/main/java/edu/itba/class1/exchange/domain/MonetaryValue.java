@@ -1,4 +1,4 @@
-package edu.itba.class1.money;
+package edu.itba.class1.exchange.domain;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;

@@ -1,4 +1,4 @@
-package edu.itba.class1.exchange;
+package edu.itba.class1.exchange.adapter;
 
 import com.google.gson.Gson;
 import com.mashape.unirest.http.Unirest;
