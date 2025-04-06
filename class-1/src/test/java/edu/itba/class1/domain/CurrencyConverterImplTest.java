@@ -107,4 +107,23 @@ class CurrencyConverterImplTest {
         assertThat(result.get(jpy), is(new MonetaryValue("42000")));
         assertThat(result.size(), is(2));
     }
+
+    @Test
+    void givenManyValidConversionRatesThenRatedConversionShouldSucceed() {
+        // Given
+        when(currencyExchangeService.convert(eur, Set.of(usd, jpy))).thenReturn(Map.of(
+                usd, new ExchangeRate(eur, usd, 1.03),
+                jpy, new ExchangeRate(jpy, usd, 420)
+        ));
+
+        final var converter = new CurrencyConverterImpl(currencyExchangeService);
+
+        // When
+        final Map<CurrencyType, MoneyWithRate> result = converter.convertWithRate(eur, Set.of(usd, jpy), new MonetaryValue("100"));
+
+        // Then
+        assertThat(result.get(usd), is(new MoneyWithRate(new MonetaryValue("103"), 1.03)));
+        assertThat(result.get(jpy), is(new MoneyWithRate(new MonetaryValue("42000"), 420)));
+        assertThat(result.size(), is(2));
+    }
 }

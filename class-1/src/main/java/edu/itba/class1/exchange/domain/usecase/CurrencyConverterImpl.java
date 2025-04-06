@@ -19,11 +19,9 @@ public class CurrencyConverterImpl implements CurrencyConverter {
 
     @Override
     public Map<CurrencyType, MonetaryValue> convert(final CurrencyType fromCurrency, final Set<CurrencyType> toCurrencies, final MonetaryValue amount) {
-        Map<CurrencyType, ExchangeRate> exchangeRates = currencyExchangeService.convert(fromCurrency, toCurrencies);
-
-        return toCurrencies.stream().collect(Collectors.toMap(
-                c -> c,
-                c -> amount.multiply(exchangeRates.get(c).rate())
+        return convertWithRate(fromCurrency, toCurrencies, amount).entrySet().stream().collect(Collectors.toMap(
+                Map.Entry::getKey,
+                entry -> entry.getValue().amount()
         ));
     }
 
@@ -34,6 +32,16 @@ public class CurrencyConverterImpl implements CurrencyConverter {
         return toCurrencies.stream().collect(Collectors.toMap(
                 c -> c,
                 c -> amount.multiply(exchangeRates.get(c).exchangeRate().rate())
+        ));
+    }
+
+    @Override
+    public Map<CurrencyType, MoneyWithRate> convertWithRate(CurrencyType fromCurrency, Set<CurrencyType> toCurrencies, MonetaryValue amount) {
+        Map<CurrencyType, ExchangeRate> exchangeRates = currencyExchangeService.convert(fromCurrency, toCurrencies);
+
+        return toCurrencies.stream().collect(Collectors.toMap(
+                c -> c,
+                c -> new MoneyWithRate(amount.multiply(exchangeRates.get(c).rate()), exchangeRates.get(c).rate())
         ));
     }
 }
