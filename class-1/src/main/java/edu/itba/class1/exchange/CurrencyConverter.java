@@ -2,6 +2,7 @@ package edu.itba.class1.exchange;
 
 import edu.itba.class1.exchange.http.HttpClient;
 import edu.itba.class1.exchange.http.HttpRequest;
+import edu.itba.class1.money.MonetaryValue;
 import lombok.RequiredArgsConstructor;
 
 import java.util.Map;
@@ -12,11 +13,11 @@ import java.util.stream.Collectors;
 public class CurrencyConverter {
     private final HttpClient httpClient;
 
-    public double convert(final String fromCurrency, final String toCurrency, final double amount) {
+    public MonetaryValue convert(final String fromCurrency, final String toCurrency, final MonetaryValue amount) {
         return convert(fromCurrency, Set.of(toCurrency), amount).get(toCurrency);
     }
 
-    public Map<String, Double> convert(final String fromCurrency, final Set<String> toCurrencies, final double amount) {
+    public Map<String, MonetaryValue> convert(final String fromCurrency, final Set<String> toCurrencies, final MonetaryValue amount) {
         final var exchangeRate = this.getExchangeRate(fromCurrency, toCurrencies);
 
         return toCurrencies.stream().collect(Collectors.toMap(
@@ -37,7 +38,7 @@ public class CurrencyConverter {
         return response.data();
     }
 
-    private double makeConversion(final double exchangeRate, final double amount) {
-        return amount * exchangeRate;
+    private MonetaryValue makeConversion(final MonetaryValue exchangeRate, final MonetaryValue amount) {
+        return amount.multiply(exchangeRate);
     }
 }

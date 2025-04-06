@@ -2,6 +2,7 @@ package edu.itba.class1.exchange;
 
 import edu.itba.class1.exchange.http.HttpClient;
 import edu.itba.class1.exchange.http.HttpResponse;
+import edu.itba.class1.money.MonetaryValue;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -11,7 +12,6 @@ import java.util.Map;
 import java.util.Set;
 
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.closeTo;
 import static org.hamcrest.Matchers.is;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -29,10 +29,10 @@ class CurrencyConverterTest {
         final var converter = new CurrencyConverter(this.mockClient);
 
         // When
-        final var result = converter.convert("EUR", "USD", 100);
+        final var result = converter.convert("EUR", "USD", new MonetaryValue("100"));
 
         // Then
-        assertThat(result, closeTo(0, 0.01));
+        assertThat(result, is(MonetaryValue.ZERO));
     }
 
     @Test
@@ -40,15 +40,15 @@ class CurrencyConverterTest {
         // Given
         when(this.mockClient.get(any()))
                 .thenReturn(HttpResponse.builder()
-                        .data(new ExchangeRateResponse(Map.of("USD", 102.0))).statusCode(200).build());
+                        .data(new ExchangeRateResponse(Map.of("USD", new MonetaryValue("102")))).statusCode(200).build());
 
         final var converter = new CurrencyConverter(this.mockClient);
 
         // When
-        final var result = converter.convert("EUR", "USD", 100);
+        final var result = converter.convert("EUR", "USD", new MonetaryValue("100"));
 
         // Then
-        assertThat(result, closeTo(10200, 0.01));
+        assertThat(result, is(new MonetaryValue("10200")));
     }
 
     @Test
@@ -56,16 +56,16 @@ class CurrencyConverterTest {
         // Given
         when(this.mockClient.get(any()))
                 .thenReturn(HttpResponse.builder()
-                        .data(new ExchangeRateResponse(Map.of("USD", 102.0, "JPY", 420.0))).statusCode(200).build());
+                        .data(new ExchangeRateResponse(Map.of("USD", new MonetaryValue("102"), "JPY", new MonetaryValue("420")))).statusCode(200).build());
 
         final var converter = new CurrencyConverter(this.mockClient);
 
         // When
-        final Map<String, Double> result = converter.convert("EUR", Set.of("USD", "JPY"), 100);
+        final Map<String, MonetaryValue> result = converter.convert("EUR", Set.of("USD", "JPY"), new MonetaryValue("100"));
 
         // Then
-        assertThat(result.get("USD"), closeTo(10200, 0.01));
-        assertThat(result.get("JPY"), closeTo(42000, 0.01));
+        assertThat(result.get("USD"), is(new MonetaryValue("10200")));
+        assertThat(result.get("JPY"), is(new MonetaryValue("42000")));
         assertThat(result.size(), is(2));
     }
 }
