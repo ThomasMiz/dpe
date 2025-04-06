@@ -1,0 +1,34 @@
+package edu.itba.class1.exchange.adapter.freecurrencyapi;
+
+import edu.itba.class1.exchange.domain.CurrencyExchangeService;
+import edu.itba.class1.exchange.domain.CurrencyType;
+import edu.itba.class1.exchange.domain.ExchangeRate;
+import edu.itba.class1.exchange.http.HttpClient;
+import edu.itba.class1.exchange.http.HttpRequest;
+import edu.itba.class1.exchange.http.HttpResponse;
+import lombok.RequiredArgsConstructor;
+
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+@RequiredArgsConstructor
+public class FreeCurrencyExchangeApiService implements CurrencyExchangeService {
+    private final HttpClient httpClient;
+    private final String apiKey;
+
+    public Map<CurrencyType, ExchangeRate> convert(final CurrencyType fromCurrency, final Set<CurrencyType> toCurrencies) {
+        String currenciesCsv = toCurrencies.stream().map(CurrencyType::getName).collect(Collectors.joining(","));
+
+        HttpRequest<ExchangeRateResponse> request = HttpRequest.<ExchangeRateResponse>builder()
+                .endpoint("https://api.freecurrencyapi.com/v1/latest")
+                .headers(Map.of("accept", "application/json", "apikey", apiKey))
+                .params(Map.of("base_currency", fromCurrency.getName(), "currencies", currenciesCsv))
+                .responseType(ExchangeRateResponse.class)
+                .onError(ExchangeRateResponse.empty(fromCurrency, toCurrencies))
+                .build();
+
+        final HttpResponse<ExchangeRateResponse> response = this.httpClient.get(request);
+        return response.data().toDomain(fromCurrency);
+    }
+}

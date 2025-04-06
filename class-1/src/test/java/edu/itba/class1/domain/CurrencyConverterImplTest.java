@@ -1,0 +1,72 @@
+package edu.itba.class1.domain;
+
+import edu.itba.class1.exchange.domain.*;
+import edu.itba.class1.exchange.domain.usecase.CurrencyConverterImpl;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.Map;
+import java.util.Set;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class CurrencyConverterImplTest {
+
+    @Mock
+    private CurrencyExchangeService currencyExchangeService;
+
+    private final CurrencyType usd = new CurrencyType("USD");
+    private final CurrencyType eur = new CurrencyType("EUR");
+    private final CurrencyType jpy = new CurrencyType("JPY");
+
+    @Test
+    void givenTheRequestFailsThenTheConversionShouldBeZero() {
+        // Given
+        when(currencyExchangeService.convert(eur, Set.of(usd))).thenReturn(Map.of(usd, new ExchangeRate(eur, usd, 0)));
+        final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService);
+
+        // When
+        final MonetaryValue result = converter.convert(eur, usd, new MonetaryValue("100"));
+
+        // Then
+        assertThat(result, is(MonetaryValue.ZERO));
+    }
+
+    @Test
+    void givenAValidConversionRateThenConversionShouldSucceed() {
+        // Given
+        when(currencyExchangeService.convert(eur, Set.of(usd))).thenReturn(Map.of(usd, new ExchangeRate(eur, usd, 1.02)));
+
+        final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService);
+
+        // When
+        final MonetaryValue result = converter.convert(eur, usd, new MonetaryValue("100"));
+
+        // Then
+        assertThat(result, is(new MonetaryValue("102.00")));
+    }
+
+    @Test
+    void givenManyValidConversionRatesThenConversionShouldSucceed() {
+        // Given
+        when(currencyExchangeService.convert(eur, Set.of(usd, jpy))).thenReturn(Map.of(
+                usd, new ExchangeRate(eur, usd, 1.03),
+                jpy, new ExchangeRate(jpy, usd, 420)
+        ));
+
+        final var converter = new CurrencyConverterImpl(currencyExchangeService);
+
+        // When
+        final Map<CurrencyType, MonetaryValue> result = converter.convert(eur, Set.of(usd, jpy), new MonetaryValue("100"));
+
+        // Then
+        assertThat(result.get(usd), is(new MonetaryValue("103")));
+        assertThat(result.get(jpy), is(new MonetaryValue("42000")));
+        assertThat(result.size(), is(2));
+    }
+}

@@ -1,27 +1,30 @@
 package edu.itba.class1.exchange.adapter.freecurrencyapi;
 
 import edu.itba.class1.exchange.domain.CurrencyType;
-import edu.itba.class1.exchange.domain.MonetaryValue;
+import edu.itba.class1.exchange.domain.ExchangeRate;
 import lombok.AllArgsConstructor;
 import lombok.Setter;
 
+import java.util.Collection;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Setter
 @AllArgsConstructor
-class ExchangeRateResponse {
-    private Map<String, String> data;
+public class ExchangeRateResponse {
+    private Map<String, Double> data;
 
-    public static ExchangeRateResponse empty() {
-        return new ExchangeRateResponse(Map.of()) {
-            @Override
-            public MonetaryValue getExchange(CurrencyType toCurrency) {
-                return MonetaryValue.ZERO;
-            }
-        };
+    public static ExchangeRateResponse empty(final CurrencyType fromCurrency, final Collection<CurrencyType> toCurrencies) {
+        return new ExchangeRateResponse(toCurrencies.stream().collect(Collectors.toMap(
+                CurrencyType::getName,
+                ct -> 0.0
+        )));
     }
 
-    public MonetaryValue getExchange(final CurrencyType toCurrency) {
-        return new MonetaryValue(this.data.get(toCurrency.getName()));
+    Map<CurrencyType, ExchangeRate> toDomain(final CurrencyType fromCurrency) {
+        return data.keySet().stream().map(CurrencyType::new).collect(Collectors.toMap(
+                ct -> ct,
+                ct -> new ExchangeRate(fromCurrency, ct, data.get(ct.getName()))
+        ));
     }
 }

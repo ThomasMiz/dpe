@@ -35,6 +35,10 @@ public class MonetaryValue {
         return new MonetaryValue(amount.multiply(other.amount));
     }
 
+    public MonetaryValue multiply(final double value) {
+        return new MonetaryValue(amount.multiply(BigDecimal.valueOf(value)));
+    }
+
     @Override
     public String toString() {
         return amount.toPlainString();
