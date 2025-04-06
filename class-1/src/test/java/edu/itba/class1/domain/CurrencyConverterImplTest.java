@@ -7,6 +7,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
 import java.util.Map;
 import java.util.Set;
 
@@ -63,6 +64,43 @@ class CurrencyConverterImplTest {
 
         // When
         final Map<CurrencyType, MonetaryValue> result = converter.convert(eur, Set.of(usd, jpy), new MonetaryValue("100"));
+
+        // Then
+        assertThat(result.get(usd), is(new MonetaryValue("103")));
+        assertThat(result.get(jpy), is(new MonetaryValue("42000")));
+        assertThat(result.size(), is(2));
+    }
+
+    @Test
+    void givenAValidHistoricalRateThenConversionShouldSucceed() {
+        // Given
+        LocalDate date = LocalDate.of(2025, 4, 6);
+        when(currencyExchangeService.historicalRate(eur, Set.of(usd), date)).thenReturn(Map.of(
+                usd, new DatedExchangeRate(new ExchangeRate(eur, usd, 1.02), date)
+        ));
+
+        final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService);
+
+        // When
+        final Map<CurrencyType, MonetaryValue> result = converter.convertHistorical(eur, Set.of(usd), date, new MonetaryValue("100"));
+
+        // Then
+        assertThat(result, is(Map.of(usd, new MonetaryValue("102.00"))));
+    }
+
+    @Test
+    void givenManyValidHistoricalRatesThenConversionShouldSucceed() {
+        // Given
+        LocalDate date = LocalDate.of(2025, 4, 6);
+        when(currencyExchangeService.historicalRate(eur, Set.of(usd, jpy), date)).thenReturn(Map.of(
+                usd, new DatedExchangeRate(new ExchangeRate(eur, usd, 1.03), date),
+                jpy, new DatedExchangeRate(new ExchangeRate(jpy, usd, 420), date)
+        ));
+
+        final var converter = new CurrencyConverterImpl(currencyExchangeService);
+
+        // When
+        final Map<CurrencyType, MonetaryValue> result = converter.convertHistorical(eur, Set.of(usd, jpy), date, new MonetaryValue("100"));
 
         // Then
         assertThat(result.get(usd), is(new MonetaryValue("103")));
