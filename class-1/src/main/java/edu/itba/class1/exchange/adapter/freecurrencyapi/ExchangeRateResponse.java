@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 public class ExchangeRateResponse {
     private Map<String, Double> data;
 
-    public static ExchangeRateResponse empty(final CurrencyType fromCurrency, final Collection<CurrencyType> toCurrencies) {
+    public static ExchangeRateResponse empty(final Collection<CurrencyType> toCurrencies) {
         return new ExchangeRateResponse(toCurrencies.stream().collect(Collectors.toMap(
                 CurrencyType::getName,
                 ct -> 0.0

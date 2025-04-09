@@ -27,7 +27,7 @@ public class FreeCurrencyExchangeApiService implements CurrencyExchangeService {
                 .headers(Map.of("accept", "application/json", "apikey", apiKey))
                 .params(Map.of("base_currency", fromCurrency.getName(), "currencies", currenciesCsv))
                 .responseType(ExchangeRateResponse.class)
-                .onError(ExchangeRateResponse.empty(fromCurrency, toCurrencies))
+                .onError(ExchangeRateResponse.empty(toCurrencies))
                 .build();
 
         final HttpResponse<ExchangeRateResponse> response = this.httpClient.get(request);

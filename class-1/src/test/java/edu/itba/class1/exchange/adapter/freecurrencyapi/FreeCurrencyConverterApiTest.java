@@ -1,8 +1,6 @@
 package edu.itba.class1.exchange.adapter.freecurrencyapi;
 
 import edu.itba.class1.exchange.domain.CurrencyType;
-import edu.itba.class1.exchange.domain.DatedExchangeRate;
-import edu.itba.class1.exchange.domain.ExchangeRate;
 import edu.itba.class1.exchange.http.HttpClient;
 import edu.itba.class1.exchange.http.HttpResponse;
 import org.junit.jupiter.api.Test;
@@ -35,7 +33,7 @@ class FreeCurrencyExchangeApiServiceTest {
     @Test
     void givenTheRequestFailsThenTheConversionShouldReturnEmptyRates() {
         // Given
-        when(this.mockClient.get(any())).thenReturn(HttpResponse.error(ExchangeRateResponse.empty(usd, Set.of(eur, jpy)), "Error"));
+        when(this.mockClient.get(any())).thenReturn(HttpResponse.error(ExchangeRateResponse.empty(Set.of(eur, jpy)), "Error"));
         final var service = new FreeCurrencyExchangeApiService(this.mockClient, apiKey);
 
         // When
