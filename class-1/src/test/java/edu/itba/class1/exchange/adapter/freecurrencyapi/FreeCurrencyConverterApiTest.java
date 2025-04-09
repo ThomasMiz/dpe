@@ -1,7 +1,8 @@
 package edu.itba.class1.exchange.adapter.freecurrencyapi;
 
 import edu.itba.class1.exchange.domain.CurrencyType;
-import edu.itba.class1.exchange.domain.MonetaryValue;
+import edu.itba.class1.exchange.domain.DatedExchangeRate;
+import edu.itba.class1.exchange.domain.ExchangeRate;
 import edu.itba.class1.exchange.http.HttpClient;
 import edu.itba.class1.exchange.http.HttpResponse;
 import org.junit.jupiter.api.Test;
@@ -9,18 +10,19 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
 import java.util.Map;
 import java.util.Set;
 
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.is;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class FreeCurrencyConverterApiTest {
+class FreeCurrencyExchangeApiServiceTest {
 
-    /*@Mock
+    @Mock
     private HttpClient mockClient;
 
     private final String apiKey = "YThlMjAyNTEyMzliNmEwNGNlMTFlNWI0MjAxOTc1YzEgIC0K";
@@ -28,51 +30,228 @@ class FreeCurrencyConverterApiTest {
     private final CurrencyType usd = new CurrencyType("USD");
     private final CurrencyType eur = new CurrencyType("EUR");
     private final CurrencyType jpy = new CurrencyType("JPY");
+    private final CurrencyType gbp = new CurrencyType("GBP");
 
     @Test
-    void givenTheRequestFailsThenTheConversionShouldBeZero() {
+    void givenTheRequestFailsThenTheConversionShouldReturnEmptyRates() {
         // Given
-        when(this.mockClient.get(any())).thenReturn(HttpResponse.error(ExchangeRateResponse.empty(), "Error"));
-        final var converter = new FreeCurrencyExchangeApiService(this.mockClient, apiKey);
+        when(this.mockClient.get(any())).thenReturn(HttpResponse.error(ExchangeRateResponse.empty(usd, Set.of(eur, jpy)), "Error"));
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, apiKey);
 
         // When
-        final var result = converter.convert(eur, usd, new MonetaryValue("100"));
+        final var result = service.convert(usd, Set.of(eur, jpy));
 
         // Then
-        assertThat(result, is(MonetaryValue.ZERO));
+        assertNotNull(result);
+        assertEquals(2, result.size());
+        assertEquals(0.0, result.get(eur).rate());
+        assertEquals(0.0, result.get(jpy).rate());
     }
 
     @Test
-    void givenAValidConversionRateThenConversionShouldSucceed() {
+    void givenValidExchangeRatesThenConversionShouldSucceed() {
         // Given
+        Map<String, Double> rateData = Map.of(
+                eur.getName(), 0.85,
+                jpy.getName(), 110.0
+        );
+
         when(this.mockClient.get(any()))
                 .thenReturn(HttpResponse.builder()
-                        .data(new ExchangeRateResponse(Map.of(usd.getName(), "102"))).statusCode(200).build());
+                        .data(new ExchangeRateResponse(rateData))
+                        .statusCode(200)
+                        .statusMessage("OK")
+                        .build());
 
-        final var converter = new FreeCurrencyExchangeApiService(this.mockClient, apiKey);
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, apiKey);
 
         // When
-        final var result = converter.convert(eur, usd, new MonetaryValue("100"));
+        final var result = service.convert(usd, Set.of(eur, jpy));
 
         // Then
-        assertThat(result, is(new MonetaryValue("10200")));
+        assertNotNull(result);
+        assertEquals(2, result.size());
+        assertEquals(0.85, result.get(eur).rate());
+        assertEquals(110.0, result.get(jpy).rate());
+        assertEquals(usd, result.get(eur).fromCurrency());
+        assertEquals(eur, result.get(eur).toCurrency());
     }
 
     @Test
-    void givenManyValidConversionRatesThenConversionShouldSucceed() {
+    void givenSingleCurrencyExchangeRateThenConversionShouldSucceed() {
         // Given
+        Map<String, Double> rateData = Map.of(
+                eur.getName(), 0.85
+        );
+
         when(this.mockClient.get(any()))
                 .thenReturn(HttpResponse.builder()
-                        .data(new ExchangeRateResponse(Map.of(usd.getName(), "102", jpy.getName(), "420"))).statusCode(200).build());
+                        .data(new ExchangeRateResponse(rateData))
+                        .statusCode(200)
+                        .statusMessage("OK")
+                        .build());
 
-        final var converter = new FreeCurrencyExchangeApiService(this.mockClient, apiKey);
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, apiKey);
 
         // When
-        final Map<CurrencyType, MonetaryValue> result = converter.convert(eur, Set.of(usd, jpy), new MonetaryValue("100"));
+        final var result = service.convert(usd, Set.of(eur));
 
         // Then
-        assertThat(result.get(usd), is(new MonetaryValue("10200")));
-        assertThat(result.get(jpy), is(new MonetaryValue("42000")));
-        assertThat(result.size(), is(2));
-    }*/
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals(0.85, result.get(eur).rate());
+        assertEquals(usd, result.get(eur).fromCurrency());
+        assertEquals(eur, result.get(eur).toCurrency());
+    }
+
+    @Test
+    void givenMultipleCurrencyExchangeRatesThenConversionShouldSucceed() {
+        // Given
+        Map<String, Double> rateData = Map.of(
+                eur.getName(), 0.85,
+                jpy.getName(), 110.0,
+                gbp.getName(), 0.75
+        );
+
+        when(this.mockClient.get(any()))
+                .thenReturn(HttpResponse.builder()
+                        .data(new ExchangeRateResponse(rateData))
+                        .statusCode(200)
+                        .statusMessage("OK")
+                        .build());
+
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, apiKey);
+
+        // When
+        final var result = service.convert(usd, Set.of(eur, jpy, gbp));
+
+        // Then
+        assertNotNull(result);
+        assertEquals(3, result.size());
+        assertEquals(0.85, result.get(eur).rate());
+        assertEquals(110.0, result.get(jpy).rate());
+        assertEquals(0.75, result.get(gbp).rate());
+    }
+
+    @Test
+    void givenTheHistoricalRequestFailsThenShouldReturnEmptyRates() {
+        // Given
+        LocalDate testDate = LocalDate.of(2023, 5, 15);
+        when(this.mockClient.get(any())).thenReturn(HttpResponse.error(
+                HistoricalRateResponse.empty(usd, Set.of(eur, jpy), testDate),
+                "Error"));
+
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, apiKey);
+
+        // When
+        final var result = service.historicalRate(usd, Set.of(eur, jpy), testDate);
+
+        // Then
+        assertNotNull(result);
+        assertEquals(2, result.size());
+        assertEquals(0.0, result.get(eur).exchangeRate().rate());
+        assertEquals(0.0, result.get(jpy).exchangeRate().rate());
+        assertEquals(testDate, result.get(eur).date());
+    }
+
+    @Test
+    void givenValidHistoricalRatesThenConversionShouldSucceed() {
+        // Given
+        LocalDate testDate = LocalDate.of(2023, 5, 15);
+        String dateString = testDate.toString();
+
+        Map<String, Map<String, Double>> historicalData = Map.of(
+                dateString, Map.of(
+                        eur.getName(), 0.82,
+                        jpy.getName(), 105.0
+                )
+        );
+
+        when(this.mockClient.get(any()))
+                .thenReturn(HttpResponse.builder()
+                        .data(new HistoricalRateResponse(historicalData))
+                        .statusCode(200)
+                        .statusMessage("OK")
+                        .build());
+
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, apiKey);
+
+        // When
+        final var result = service.historicalRate(usd, Set.of(eur, jpy), testDate);
+
+        // Then
+        assertNotNull(result);
+        assertEquals(2, result.size());
+        assertEquals(0.82, result.get(eur).exchangeRate().rate());
+        assertEquals(105.0, result.get(jpy).exchangeRate().rate());
+        assertEquals(testDate, result.get(eur).date());
+        assertEquals(usd, result.get(eur).exchangeRate().fromCurrency());
+        assertEquals(eur, result.get(eur).exchangeRate().toCurrency());
+    }
+
+    @Test
+    void givenSingleCurrencyHistoricalRateThenConversionShouldSucceed() {
+        // Given
+        LocalDate testDate = LocalDate.of(2023, 5, 15);
+        String dateString = testDate.toString();
+
+        Map<String, Map<String, Double>> historicalData = Map.of(
+                dateString, Map.of(eur.getName(), 0.82)
+        );
+
+        when(this.mockClient.get(any()))
+                .thenReturn(HttpResponse.builder()
+                        .data(new HistoricalRateResponse(historicalData))
+                        .statusCode(200)
+                        .statusMessage("OK")
+                        .build());
+
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, apiKey);
+
+        // When
+        final var result = service.historicalRate(usd, Set.of(eur), testDate);
+
+        // Then
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals(0.82, result.get(eur).exchangeRate().rate());
+        assertEquals(testDate, result.get(eur).date());
+    }
+
+    @Test
+    void givenMultipleCurrencyHistoricalRatesThenConversionShouldSucceed() {
+        // Given
+        LocalDate testDate = LocalDate.of(2023, 5, 15);
+        String dateString = testDate.toString();
+
+        Map<String, Map<String, Double>> historicalData = Map.of(
+                dateString, Map.of(
+                        eur.getName(), 0.82,
+                        jpy.getName(), 105.0,
+                        gbp.getName(), 0.73
+                )
+        );
+
+        when(this.mockClient.get(any()))
+                .thenReturn(HttpResponse.builder()
+                        .data(new HistoricalRateResponse(historicalData))
+                        .statusCode(200)
+                        .statusMessage("OK")
+                        .build());
+
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, apiKey);
+
+        // When
+        final var result = service.historicalRate(usd, Set.of(eur, jpy, gbp), testDate);
+
+        // Then
+        assertNotNull(result);
+        assertEquals(3, result.size());
+        assertEquals(0.82, result.get(eur).exchangeRate().rate());
+        assertEquals(105.0, result.get(jpy).exchangeRate().rate());
+        assertEquals(0.73, result.get(gbp).exchangeRate().rate());
+        assertEquals(testDate, result.get(eur).date());
+        assertEquals(testDate, result.get(jpy).date());
+        assertEquals(testDate, result.get(gbp).date());
+    }
 }

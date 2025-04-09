@@ -13,6 +13,7 @@ import java.util.Set;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -126,4 +127,37 @@ class CurrencyConverterImplTest {
         assertThat(result.get(jpy), is(new MoneyWithRate(new MonetaryValue("42000"), 420)));
         assertThat(result.size(), is(2));
     }
-}
+    @Test
+    void testAdd() {
+        MonetaryValue a = new MonetaryValue("10.00");
+        MonetaryValue b = new MonetaryValue("5.55");
+        MonetaryValue result = a.add(b);
+
+        assertThat(result, is(new MonetaryValue("15.55")));
+    }
+
+    @Test
+    void testSub() {
+        MonetaryValue a = new MonetaryValue("10.00");
+        MonetaryValue b = new MonetaryValue("3.45");
+        MonetaryValue result = a.sub(b);
+
+        assertThat(result, is(new MonetaryValue("6.55")));
+    }
+
+    @Test
+    void testMultiplyByMonetaryValue() {
+        MonetaryValue a = new MonetaryValue("2.00");
+        MonetaryValue b = new MonetaryValue("3.00");
+        MonetaryValue result = a.multiply(b);
+
+        assertThat(result, is(new MonetaryValue("6.00")));
+    }
+
+    @Test
+    void testMultiplyByDouble() {
+        MonetaryValue a = new MonetaryValue("2.50");
+        MonetaryValue result = a.multiply(4.0);
+
+        assertThat(result, is(new MonetaryValue("10.00")));
+    }}

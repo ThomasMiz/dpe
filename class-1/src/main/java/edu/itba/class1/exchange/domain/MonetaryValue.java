@@ -1,6 +1,7 @@
 package edu.itba.class1.exchange.domain;
 
 import lombok.EqualsAndHashCode;
+import lombok.Generated;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 
@@ -40,6 +41,7 @@ public class MonetaryValue {
     }
 
     @Override
+    @Generated
     public String toString() {
         return amount.toPlainString();
     }
