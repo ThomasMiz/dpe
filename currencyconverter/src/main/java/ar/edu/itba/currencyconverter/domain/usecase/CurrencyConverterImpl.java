@@ -1,6 +1,8 @@
 package ar.edu.itba.currencyconverter.domain.usecase;
 
-import ar.edu.itba.currencyconverter.domain.*;
+import ar.edu.itba.currencyconverter.domain.models.*;
+import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
+import ar.edu.itba.currencyconverter.port.driven.CurrencyExchangeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

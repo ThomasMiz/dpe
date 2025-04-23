@@ -1,8 +1,11 @@
 package ar.edu.itba.currencyconverter.adapter.freecurrencyapi;
 
-import ar.edu.itba.currencyconverter.domain.CurrencyType;
-import ar.edu.itba.currencyconverter.http.HttpClient;
-import ar.edu.itba.currencyconverter.http.HttpResponse;
+import ar.edu.itba.currencyconverter.adapter.driven.FreeCurrencyExchangeApiService;
+import ar.edu.itba.currencyconverter.adapter.driven.HistoricalRateResponse;
+import ar.edu.itba.currencyconverter.adapter.driven.mapper.ExchangeRateResponse;
+import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
+import ar.edu.itba.currencyconverter.infrastructure.http.HttpClient;
+import ar.edu.itba.currencyconverter.infrastructure.http.HttpResponse;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;

@@ -1,7 +1,9 @@
 package ar.edu.itba.currencyconverter.domain;
 
-import ar.edu.itba.currencyconverter.domain.*;
+import ar.edu.itba.currencyconverter.domain.models.*;
 import ar.edu.itba.currencyconverter.domain.usecase.CurrencyConverterImpl;
+import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
+import ar.edu.itba.currencyconverter.port.driven.CurrencyExchangeService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;

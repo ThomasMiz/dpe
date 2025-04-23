@@ -1,7 +1,7 @@
-package ar.edu.itba.currencyconverter.adapter.freecurrencyapi;
+package ar.edu.itba.currencyconverter.adapter.driven.mapper;
 
-import ar.edu.itba.currencyconverter.domain.CurrencyType;
-import ar.edu.itba.currencyconverter.domain.ExchangeRate;
+import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.models.ExchangeRate;
 import lombok.AllArgsConstructor;
 import lombok.Setter;
 
@@ -21,7 +21,7 @@ public class ExchangeRateResponse {
         )));
     }
 
-    Map<CurrencyType, ExchangeRate> toDomain(final CurrencyType fromCurrency) {
+    public Map<CurrencyType, ExchangeRate> toDomain(final CurrencyType fromCurrency) {
         return data.keySet().stream().map(CurrencyType::new).collect(Collectors.toMap(
                 ct -> ct,
                 ct -> new ExchangeRate(fromCurrency, ct, data.get(ct.getName()))

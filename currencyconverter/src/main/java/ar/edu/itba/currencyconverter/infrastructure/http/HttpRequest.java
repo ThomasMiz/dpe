@@ -1,4 +1,4 @@
-package ar.edu.itba.currencyconverter.http;
+package ar.edu.itba.currencyconverter.infrastructure.http;
 
 import lombok.Builder;
 

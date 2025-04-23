@@ -1,4 +1,4 @@
-package ar.edu.itba.currencyconverter.domain;
+package ar.edu.itba.currencyconverter.domain.models;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;

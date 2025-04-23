@@ -1,4 +1,8 @@
-package ar.edu.itba.currencyconverter.domain;
+package ar.edu.itba.currencyconverter.port.driven;
+
+import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.models.DatedExchangeRate;
+import ar.edu.itba.currencyconverter.domain.models.ExchangeRate;
 
 import java.time.LocalDate;
 import java.util.Map;

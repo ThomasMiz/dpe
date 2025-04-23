@@ -1,8 +1,8 @@
-package ar.edu.itba.currencyconverter.adapter.freecurrencyapi;
+package ar.edu.itba.currencyconverter.adapter.driven;
 
-import ar.edu.itba.currencyconverter.domain.CurrencyType;
-import ar.edu.itba.currencyconverter.domain.DatedExchangeRate;
-import ar.edu.itba.currencyconverter.domain.ExchangeRate;
+import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.models.DatedExchangeRate;
+import ar.edu.itba.currencyconverter.domain.models.ExchangeRate;
 import lombok.AllArgsConstructor;
 import lombok.Setter;
 

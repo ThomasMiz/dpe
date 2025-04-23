@@ -1,11 +1,8 @@
-package ar.edu.itba.currencyconverter.adapter;
+package ar.edu.itba.currencyconverter.infrastructure.http;
 
 import com.google.gson.Gson;
 import com.mashape.unirest.http.Unirest;
 import com.mashape.unirest.http.exceptions.UnirestException;
-import ar.edu.itba.currencyconverter.http.HttpClient;
-import ar.edu.itba.currencyconverter.http.HttpRequest;
-import ar.edu.itba.currencyconverter.http.HttpResponse;
 import org.springframework.stereotype.Component;
 
 @Component

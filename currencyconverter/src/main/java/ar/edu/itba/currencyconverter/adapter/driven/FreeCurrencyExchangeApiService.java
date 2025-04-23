@@ -1,15 +1,15 @@
-package ar.edu.itba.currencyconverter.adapter.freecurrencyapi;
+package ar.edu.itba.currencyconverter.adapter.driven;
 
-import ar.edu.itba.currencyconverter.domain.CurrencyExchangeService;
-import ar.edu.itba.currencyconverter.domain.CurrencyType;
-import ar.edu.itba.currencyconverter.domain.DatedExchangeRate;
-import ar.edu.itba.currencyconverter.domain.ExchangeRate;
-import ar.edu.itba.currencyconverter.http.HttpClient;
-import ar.edu.itba.currencyconverter.http.HttpRequest;
-import ar.edu.itba.currencyconverter.http.HttpResponse;
+import ar.edu.itba.currencyconverter.adapter.driven.mapper.ExchangeRateResponse;
+import ar.edu.itba.currencyconverter.port.driven.CurrencyExchangeService;
+import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.models.DatedExchangeRate;
+import ar.edu.itba.currencyconverter.domain.models.ExchangeRate;
+import ar.edu.itba.currencyconverter.infrastructure.http.HttpClient;
+import ar.edu.itba.currencyconverter.infrastructure.http.HttpRequest;
+import ar.edu.itba.currencyconverter.infrastructure.http.HttpResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;

@@ -1,4 +1,4 @@
-package ar.edu.itba.currencyconverter.domain;
+package ar.edu.itba.currencyconverter.domain.models;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -11,8 +11,7 @@ import lombok.experimental.Accessors;
 @EqualsAndHashCode
 @RequiredArgsConstructor
 @Accessors(fluent = true)
-public class ExchangeRate {
-    private final CurrencyType fromCurrency;
-    private final CurrencyType toCurrency;
+public class MoneyWithRate {
+    private final MonetaryValue amount;
     private final double rate;
 }

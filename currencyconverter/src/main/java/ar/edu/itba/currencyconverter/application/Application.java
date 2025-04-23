@@ -1,8 +1,8 @@
-package ar.edu.itba.currencyconverter;
+package ar.edu.itba.currencyconverter.application;
 
-import ar.edu.itba.currencyconverter.domain.CurrencyConverter;
-import ar.edu.itba.currencyconverter.domain.CurrencyType;
-import ar.edu.itba.currencyconverter.domain.MonetaryValue;
+import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
+import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.models.MonetaryValue;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
