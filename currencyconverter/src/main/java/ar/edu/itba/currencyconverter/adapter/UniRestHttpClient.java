@@ -6,7 +6,9 @@ import com.mashape.unirest.http.exceptions.UnirestException;
 import ar.edu.itba.currencyconverter.http.HttpClient;
 import ar.edu.itba.currencyconverter.http.HttpRequest;
 import ar.edu.itba.currencyconverter.http.HttpResponse;
+import org.springframework.stereotype.Component;
 
+@Component
 public class UniRestHttpClient implements HttpClient {
     @Override
     public <T> HttpResponse<T> get(final HttpRequest<T> request) {

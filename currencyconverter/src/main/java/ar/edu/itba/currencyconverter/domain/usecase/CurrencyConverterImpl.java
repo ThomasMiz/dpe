@@ -2,6 +2,7 @@ package ar.edu.itba.currencyconverter.domain.usecase;
 
 import ar.edu.itba.currencyconverter.domain.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 import java.util.Map;
@@ -9,6 +10,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
+@Component
 public class CurrencyConverterImpl implements CurrencyConverter {
     private final CurrencyExchangeService currencyExchangeService;
 

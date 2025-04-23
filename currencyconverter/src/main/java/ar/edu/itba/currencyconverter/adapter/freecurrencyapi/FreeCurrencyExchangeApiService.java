@@ -8,6 +8,9 @@ import ar.edu.itba.currencyconverter.http.HttpClient;
 import ar.edu.itba.currencyconverter.http.HttpRequest;
 import ar.edu.itba.currencyconverter.http.HttpResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.Map;
@@ -15,9 +18,11 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
+@Service
 public class FreeCurrencyExchangeApiService implements CurrencyExchangeService {
     private final HttpClient httpClient;
-    private final String apiKey;
+    @Value("${apikey}")
+    private String apiKey;
 
     public Map<CurrencyType, ExchangeRate> convert(final CurrencyType fromCurrency, final Set<CurrencyType> toCurrencies) {
         String currenciesCsv = toCurrencies.stream().map(CurrencyType::getName).collect(Collectors.joining(","));

@@ -1,0 +1,31 @@
+package ar.edu.itba.currencyconverter;
+
+import ar.edu.itba.currencyconverter.domain.CurrencyConverter;
+import ar.edu.itba.currencyconverter.domain.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.MonetaryValue;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import java.time.LocalDate;
+import java.util.Set;
+
+@SpringBootApplication
+public class Application {
+    public static void main(String[] args) {
+
+        final var context = SpringApplication.run(Application.class, args);
+
+        final CurrencyType usd = new CurrencyType("USD");
+        final CurrencyType eur = new CurrencyType("EUR");
+        final CurrencyType jpy = new CurrencyType("JPY");
+
+        final CurrencyConverter currencyConverter = context.getBean(CurrencyConverter.class);
+
+        final var convertedAmount = currencyConverter.convert(usd, Set.of(eur, jpy), new MonetaryValue("100"));
+        System.out.println("Converted amount: " + convertedAmount);
+
+        final var historicalRate = currencyConverter.convertHistorical(usd, Set.of(eur, jpy),
+                LocalDate.of(2000, 1, 1), new MonetaryValue("100"));
+        System.out.println("Converted amount for 2024-01-01: " + historicalRate);
+    }
+}
