@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVC Web example App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>User Information</h1>
+    <div id="userInfo"></div>
+    <label id="statusLabel">User Status Label</label>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const userInfoDiv = document.getElementById('userInfo');
+            const statusLabel = document.getElementById('statusLabel');
+            const userId = 1;
+
+            fetch(`/user/${userId}`)
+                .then(response => response.json())
+                .then(viewModel => {
+                    userInfoDiv.innerHTML = `
+                        <h2>${viewModel.fullName}</h2>
+                        <p>Status: ${viewModel.status}</p>
+                    `;
+                    statusLabel.disabled = !viewModel.isLabelEnabled;
+                    statusLabel.textContent = viewModel.isLabelEnabled ? 'Label is Enabled' : 'Label is Disabled';
+                })
+                .catch(error => {
+                    console.error('Error fetching user:', error);
+                    userInfoDiv.textContent = 'Error loading user information.';
+                    statusLabel.disabled = true;
+                    statusLabel.textContent = 'Label is Disabled (Error)';
+                });
+        });
+    </script>
+</body>
+</html>
