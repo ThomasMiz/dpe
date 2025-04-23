@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 public class FreeCurrencyExchangeApiService implements CurrencyExchangeService {
     private final HttpClient httpClient;
     @Value("${apikey}")
-    private String apiKey;
+    private String apiKey = "";
 
     public Map<CurrencyType, ExchangeRate> convert(final CurrencyType fromCurrency, final Set<CurrencyType> toCurrencies) {
         String currenciesCsv = toCurrencies.stream().map(CurrencyType::getName).collect(Collectors.joining(","));
