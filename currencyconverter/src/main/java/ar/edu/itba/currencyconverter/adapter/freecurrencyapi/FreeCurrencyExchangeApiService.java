@@ -1,0 +1,51 @@
+package ar.edu.itba.currencyconverter.adapter.freecurrencyapi;
+
+import ar.edu.itba.currencyconverter.domain.CurrencyExchangeService;
+import ar.edu.itba.currencyconverter.domain.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.DatedExchangeRate;
+import ar.edu.itba.currencyconverter.domain.ExchangeRate;
+import ar.edu.itba.currencyconverter.http.HttpClient;
+import ar.edu.itba.currencyconverter.http.HttpRequest;
+import ar.edu.itba.currencyconverter.http.HttpResponse;
+import lombok.RequiredArgsConstructor;
+
+import java.time.LocalDate;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+@RequiredArgsConstructor
+public class FreeCurrencyExchangeApiService implements CurrencyExchangeService {
+    private final HttpClient httpClient;
+    private final String apiKey;
+
+    public Map<CurrencyType, ExchangeRate> convert(final CurrencyType fromCurrency, final Set<CurrencyType> toCurrencies) {
+        String currenciesCsv = toCurrencies.stream().map(CurrencyType::getName).collect(Collectors.joining(","));
+
+        HttpRequest<ExchangeRateResponse> request = HttpRequest.<ExchangeRateResponse>builder()
+                .endpoint("https://api.freecurrencyapi.com/v1/latest")
+                .headers(Map.of("accept", "application/json", "apikey", apiKey))
+                .params(Map.of("base_currency", fromCurrency.getName(), "currencies", currenciesCsv))
+                .responseType(ExchangeRateResponse.class)
+                .onError(ExchangeRateResponse.empty(toCurrencies))
+                .build();
+
+        final HttpResponse<ExchangeRateResponse> response = this.httpClient.get(request);
+        return response.data().toDomain(fromCurrency);
+    }
+
+    public Map<CurrencyType, DatedExchangeRate> historicalRate(final CurrencyType fromCurrency, final Set<CurrencyType> toCurrencies, final LocalDate date) {
+        String currenciesCsv = toCurrencies.stream().map(CurrencyType::getName).collect(Collectors.joining(","));
+
+        HttpRequest<HistoricalRateResponse> request = HttpRequest.<HistoricalRateResponse>builder()
+                .endpoint("https://api.freecurrencyapi.com/v1/historical")
+                .headers(Map.of("accept", "application/json", "apikey", apiKey))
+                .params(Map.of("base_currency", fromCurrency.getName(), "currencies", currenciesCsv, "date", date.toString()))
+                .responseType(HistoricalRateResponse.class)
+                .onError(HistoricalRateResponse.empty(fromCurrency, toCurrencies, date))
+                .build();
+
+        final HttpResponse<HistoricalRateResponse> response = this.httpClient.get(request);
+        return response.data().toDomain(fromCurrency);
+    }
+}
