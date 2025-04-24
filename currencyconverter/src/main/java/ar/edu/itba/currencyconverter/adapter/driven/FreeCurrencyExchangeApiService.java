@@ -27,7 +27,7 @@ public class FreeCurrencyExchangeApiService implements CurrencyExchangeService {
         String currenciesCsv = toCurrencies.stream().map(CurrencyType::getName).collect(Collectors.joining(","));
 
         HttpRequest<ExchangeRateResponse> request = HttpRequest.<ExchangeRateResponse>builder()
-                .endpoint("https://api.freecurrencyapi.com/v1/latest")
+                .endpoint(apiConfig.getUrl() + "/latest")
                 .headers(Map.of("accept", "application/json", "apikey", apiConfig.getApiKey()))
                 .params(Map.of("base_currency", fromCurrency.getName(), "currencies", currenciesCsv))
                 .responseType(ExchangeRateResponse.class)
@@ -42,7 +42,7 @@ public class FreeCurrencyExchangeApiService implements CurrencyExchangeService {
         String currenciesCsv = toCurrencies.stream().map(CurrencyType::getName).collect(Collectors.joining(","));
 
         HttpRequest<HistoricalRateResponse> request = HttpRequest.<HistoricalRateResponse>builder()
-                .endpoint("https://api.freecurrencyapi.com/v1/historical")
+                .endpoint(apiConfig.getUrl() + "/historical")
                 .headers(Map.of("accept", "application/json", "apikey", apiConfig.getApiKey()))
                 .params(Map.of("base_currency", fromCurrency.getName(), "currencies", currenciesCsv, "date", date.toString()))
                 .responseType(HistoricalRateResponse.class)
