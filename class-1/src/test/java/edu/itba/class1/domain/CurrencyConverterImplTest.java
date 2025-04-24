@@ -116,7 +116,7 @@ class CurrencyConverterImplTest {
                 usd, new ExchangeRate(eur, usd, 1.03),
                 jpy, new ExchangeRate(jpy, usd, 420)
         ));
-
+Mok
         final var converter = new CurrencyConverterImpl(currencyExchangeService);
 
         // When

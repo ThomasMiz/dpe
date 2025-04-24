@@ -1,0 +1,5 @@
+spring:
+  application.name: currencyconverter
+exchange:
+  api:
+    api-key: sgiPfh4j3aXFR3l2CnjWqdKQzxpqGn9pX5b3CUsz

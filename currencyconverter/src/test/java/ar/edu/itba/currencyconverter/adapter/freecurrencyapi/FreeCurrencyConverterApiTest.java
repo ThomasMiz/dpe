@@ -3,9 +3,11 @@ package ar.edu.itba.currencyconverter.adapter.freecurrencyapi;
 import ar.edu.itba.currencyconverter.adapter.driven.FreeCurrencyExchangeApiService;
 import ar.edu.itba.currencyconverter.adapter.driven.HistoricalRateResponse;
 import ar.edu.itba.currencyconverter.adapter.driven.mapper.ExchangeRateResponse;
+import ar.edu.itba.currencyconverter.config.ExchangeApiConfig;
 import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
 import ar.edu.itba.currencyconverter.infrastructure.http.HttpClient;
 import ar.edu.itba.currencyconverter.infrastructure.http.HttpResponse;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -25,19 +27,25 @@ class FreeCurrencyConverterApiTest {
 
     @Mock
     private HttpClient mockClient;
-
-    private final String apiKey = "YThlMjAyNTEyMzliNmEwNGNlMTFlNWI0MjAxOTc1YzEgIC0K";
+    
+    @Mock
+    private ExchangeApiConfig apiConfig;
 
     private final CurrencyType usd = new CurrencyType("USD");
     private final CurrencyType eur = new CurrencyType("EUR");
     private final CurrencyType jpy = new CurrencyType("JPY");
     private final CurrencyType gbp = new CurrencyType("GBP");
 
+    @BeforeEach
+    void setUp() {
+        when(apiConfig.getApiKey()).thenReturn("super tuki api key");
+    }
+    
     @Test
     void givenTheRequestFailsThenTheConversionShouldReturnEmptyRates() {
         // Given
         when(this.mockClient.get(any())).thenReturn(HttpResponse.error(ExchangeRateResponse.empty(Set.of(eur, jpy)), "Error"));
-        final var service = new FreeCurrencyExchangeApiService(this.mockClient);
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, this.apiConfig);
 
         // When
         final var result = service.convert(usd, Set.of(eur, jpy));
@@ -64,7 +72,7 @@ class FreeCurrencyConverterApiTest {
                         .statusMessage("OK")
                         .build());
 
-        final var service = new FreeCurrencyExchangeApiService(this.mockClient);
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, this.apiConfig);
 
         // When
         final var result = service.convert(usd, Set.of(eur, jpy));
@@ -92,7 +100,7 @@ class FreeCurrencyConverterApiTest {
                         .statusMessage("OK")
                         .build());
 
-        final var service = new FreeCurrencyExchangeApiService(this.mockClient);
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, this.apiConfig);
 
         // When
         final var result = service.convert(usd, Set.of(eur));
@@ -121,7 +129,7 @@ class FreeCurrencyConverterApiTest {
                         .statusMessage("OK")
                         .build());
 
-        final var service = new FreeCurrencyExchangeApiService(this.mockClient);
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, this.apiConfig);
 
         // When
         final var result = service.convert(usd, Set.of(eur, jpy, gbp));
@@ -142,7 +150,7 @@ class FreeCurrencyConverterApiTest {
                 HistoricalRateResponse.empty(usd, Set.of(eur, jpy), testDate),
                 "Error"));
 
-        final var service = new FreeCurrencyExchangeApiService(this.mockClient);
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, this.apiConfig);
 
         // When
         final var result = service.historicalRate(usd, Set.of(eur, jpy), testDate);
@@ -175,7 +183,7 @@ class FreeCurrencyConverterApiTest {
                         .statusMessage("OK")
                         .build());
 
-        final var service = new FreeCurrencyExchangeApiService(this.mockClient);
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, this.apiConfig);
 
         // When
         final var result = service.historicalRate(usd, Set.of(eur, jpy), testDate);
@@ -207,7 +215,7 @@ class FreeCurrencyConverterApiTest {
                         .statusMessage("OK")
                         .build());
 
-        final var service = new FreeCurrencyExchangeApiService(this.mockClient);
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, this.apiConfig);
 
         // When
         final var result = service.historicalRate(usd, Set.of(eur), testDate);
@@ -240,7 +248,7 @@ class FreeCurrencyConverterApiTest {
                         .statusMessage("OK")
                         .build());
 
-        final var service = new FreeCurrencyExchangeApiService(this.mockClient);
+        final var service = new FreeCurrencyExchangeApiService(this.mockClient, this.apiConfig);
 
         // When
         final var result = service.historicalRate(usd, Set.of(eur, jpy, gbp), testDate);

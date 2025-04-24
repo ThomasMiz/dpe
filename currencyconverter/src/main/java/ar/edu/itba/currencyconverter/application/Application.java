@@ -5,14 +5,15 @@ import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
 import ar.edu.itba.currencyconverter.domain.models.MonetaryValue;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.ComponentScan;
 
 import java.time.LocalDate;
 import java.util.Set;
 
 @SpringBootApplication
+@ComponentScan(basePackages = "ar.edu.itba.currencyconverter")
 public class Application {
     public static void main(String[] args) {
-
         final var context = SpringApplication.run(Application.class, args);
 
         final CurrencyType usd = new CurrencyType("USD");
