@@ -16,5 +16,6 @@ public interface CurrencyConverter {
 
     Map<CurrencyType, MonetaryValue> convertHistorical(final CurrencyType fromCurrency, final Set<CurrencyType> toCurrencies, final LocalDate date, final MonetaryValue amount);
 
+    // TODO: Usar tipos que retornen la información completa, pedido y metadata
     Map<CurrencyType, MoneyWithRate> convertWithRate(final CurrencyType fromCurrency, final Set<CurrencyType> toCurrencies, final MonetaryValue amount);
 }

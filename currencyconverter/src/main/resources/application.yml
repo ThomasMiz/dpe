@@ -4,3 +4,6 @@ exchange:
   api:
     url: https://api.freecurrencyapi.com/v1
     api-key: sgiPfh4j3aXFR3l2CnjWqdKQzxpqGn9pX5b3CUsz
+http:
+  client:
+    implementation: UniRest
