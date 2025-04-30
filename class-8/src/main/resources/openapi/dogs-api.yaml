@@ -1,0 +1,171 @@
+openapi: 3.0.3
+info:
+  title: Dogs API
+  version: 1.0.0
+  description: API for managing dog resources. Allows retrieving the list of dogs, creating new dogs, getting details of a specific dog, updating it, and deleting it.
+
+servers:
+  - url: /api
+
+paths:
+  /dogs:
+    get:
+      summary: Get all dogs
+      operationId: getAllDogs
+      responses:
+        '200':
+          description: A list of dogs successfully retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Dog'
+        '500':
+          description: Internal server error.
+
+    post:
+      summary: Create a new dog
+      operationId: createDog
+      requestBody:
+        description: Dog object to be created
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DogRequest'
+      responses:
+        '201':
+          description: Dog created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dog'
+          headers:
+            Location:
+              description: URI of the newly created dog
+              schema:
+                type: string
+                format: uri
+        '400':
+          description: Invalid request (e.g., incomplete or incorrect data).
+        '500':
+          description: Internal server error.
+
+  /dogs/{dogId}:
+    parameters:
+      - name: dogId
+        in: path
+        required: true
+        description: ID of the dog to manage
+        schema:
+          type: integer
+          format: int64
+
+    get:
+      summary: Get a dog by ID
+      operationId: getDogById
+      responses:
+        '200':
+          description: Dog details successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dog'
+        '404':
+          description: Dog not found with the specified ID.
+        '500':
+          description: Internal server error.
+
+    put:
+      summary: Update or create a dog by ID
+      operationId: updateOrCreateDog
+      requestBody:
+        description: Dog object with updated data or data for creation
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DogRequest'
+      responses:
+        '200':
+          description: Dog updated successfully. Response may include the updated representation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dog'
+        '201':
+          description: Dog created successfully (if it didn't exist previously). Response includes the representation of the created dog.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dog'
+        '204':
+          description: Dog updated successfully (no content in the response).
+        '400':
+          description: Invalid request or incorrect data.
+        '404':
+          description: Resource not found (if PUT only allows updating and the ID does not exist).
+        '500':
+          description: Error server error
+
+    delete:
+      summary: Delete a dog by ID
+      operationId: deleteDogById
+      responses:
+        '202':
+          description: Deletion accepted for processing (if asynchronous).
+        '204':
+          description: Dog deleted successfully (no content in the response).
+        '404':
+          description: Dog not found with the specified ID.
+        '500':
+          description: Internal server error.
+
+components:
+  schemas:
+    Dog:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: The dog's unique identifier.
+          readOnly: true # Indicates that this field is read-only and assigned by the server
+          example: 123
+        name:
+          type: string
+          description: The dog's name.
+          example: Buddy
+        breed:
+          type: string
+          description: The dog's breed.
+          example: Labrador Retriever
+        age:
+          type: integer
+          description: The dog's age.
+          nullable: true
+          example: 5
+      required:
+        - name
+        - breed
+
+    DogRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The dog's name.
+          example: Buddy
+        breed:
+          type: string
+          description: The dog's breed.
+          example: Labrador Retriever
+        age:
+          type: integer
+          description: The dog's age.
+          nullable: true
+          example: 5
+      required:
+        - name
+        - breed

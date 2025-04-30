@@ -1,0 +1,10 @@
+server:
+  port: 10856
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    edu.itba.class8.dog: DEBUG
+    org.springframework.web: DEBUG
+    root: INFO

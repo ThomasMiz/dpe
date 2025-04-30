@@ -27,3 +27,9 @@ replay_pid*
 .idea/
 *.iml
 out/
+
+#maven
+**/target/*
+
+#node
+**/node_modules/
