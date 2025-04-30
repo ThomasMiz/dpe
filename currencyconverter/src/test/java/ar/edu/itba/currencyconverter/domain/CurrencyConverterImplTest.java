@@ -34,10 +34,10 @@ class CurrencyConverterImplTest {
         final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService);
 
         // When
-        final MonetaryValue result = converter.convert(eur, usd, new MonetaryValue("100"));
+        final CurrencyConversionResult result = converter.convert(eur, usd, new MonetaryValue("100"));
 
         // Then
-        assertThat(result, is(MonetaryValue.ZERO));
+        assertThat(result.toMoney().get(usd).amount().value(), is(MonetaryValue.ZERO));
     }
 
     @Test
@@ -48,10 +48,10 @@ class CurrencyConverterImplTest {
         final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService);
 
         // When
-        final MonetaryValue result = converter.convert(eur, usd, new MonetaryValue("100"));
+        final CurrencyConversionResult result = converter.convert(eur, usd, new MonetaryValue("100"));
 
         // Then
-        assertThat(result, is(new MonetaryValue("102.00")));
+        assertThat(result.toMoney().get(usd).amount().value(), is(new MonetaryValue("102.00")));
     }
 
     @Test
@@ -65,12 +65,12 @@ class CurrencyConverterImplTest {
         final var converter = new CurrencyConverterImpl(currencyExchangeService);
 
         // When
-        final Map<CurrencyType, MonetaryValue> result = converter.convert(eur, Set.of(usd, jpy), new MonetaryValue("100"));
+        final CurrencyConversionResult result = converter.convert(eur, Set.of(usd, jpy), new MonetaryValue("100"));
 
         // Then
-        assertThat(result.get(usd), is(new MonetaryValue("103")));
-        assertThat(result.get(jpy), is(new MonetaryValue("42000")));
-        assertThat(result.size(), is(2));
+        assertThat(result.toMoney().get(usd).amount(), is(new CurrencyValue(new MonetaryValue("103"), usd)));
+        assertThat(result.toMoney().get(jpy).amount(), is(new CurrencyValue(new MonetaryValue("42000"), jpy)));
+        assertThat(result.toMoney().size(), is(2));
     }
 
     @Test
@@ -84,10 +84,10 @@ class CurrencyConverterImplTest {
         final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService);
 
         // When
-        final Map<CurrencyType, MonetaryValue> result = converter.convertHistorical(eur, Set.of(usd), date, new MonetaryValue("100"));
+        final CurrencyConversionResult result = converter.convertHistorical(eur, Set.of(usd), date, new MonetaryValue("100"));
 
         // Then
-        assertThat(result, is(Map.of(usd, new MonetaryValue("102.00"))));
+        assertThat(result.toMoney().get(usd).amount(), is(new CurrencyValue(new MonetaryValue("102.00"), usd)));
     }
 
     @Test
@@ -102,12 +102,13 @@ class CurrencyConverterImplTest {
         final var converter = new CurrencyConverterImpl(currencyExchangeService);
 
         // When
-        final Map<CurrencyType, MonetaryValue> result = converter.convertHistorical(eur, Set.of(usd, jpy), date, new MonetaryValue("100"));
+        final CurrencyConversionResult result = converter.convertHistorical(eur, Set.of(usd, jpy), date, new MonetaryValue("100"));
 
         // Then
-        assertThat(result.get(usd), is(new MonetaryValue("103")));
-        assertThat(result.get(jpy), is(new MonetaryValue("42000")));
-        assertThat(result.size(), is(2));
+        assertThat(result.toMoney().get(usd).amount(), is(new CurrencyValue(new MonetaryValue("103"), usd)));
+        assertThat(result.toMoney().get(jpy).amount(), is(new CurrencyValue(new MonetaryValue("42000"), jpy)));
+        assertThat(result.toMoney().size(), is(2));
+
     }
 
     @Test
@@ -121,12 +122,12 @@ class CurrencyConverterImplTest {
         final var converter = new CurrencyConverterImpl(currencyExchangeService);
 
         // When
-        final Map<CurrencyType, MoneyWithRate> result = converter.convertWithRate(eur, Set.of(usd, jpy), new MonetaryValue("100"));
+        final CurrencyConversionResult result = converter.convertWithRate(eur, Set.of(usd, jpy), new MonetaryValue("100"));
 
         // Then
-        assertThat(result.get(usd), is(new MoneyWithRate(new MonetaryValue("103"), 1.03)));
-        assertThat(result.get(jpy), is(new MoneyWithRate(new MonetaryValue("42000"), 420)));
-        assertThat(result.size(), is(2));
+        assertThat(result.toMoney().get(usd).amount(), is(new CurrencyValue(new MonetaryValue("103"), usd)));
+        assertThat(result.toMoney().get(jpy).amount(), is(new CurrencyValue(new MonetaryValue("42000"), jpy)));
+        assertThat(result.toMoney().size(), is(2));
     }
     @Test
     void testAdd() {

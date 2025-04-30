@@ -2,6 +2,7 @@ package ar.edu.itba.currencyconverter.integration;
 
 import ar.edu.itba.currencyconverter.IntegrationTest;
 import ar.edu.itba.currencyconverter.adapter.driven.FreeCurrencyExchangeApiService;
+import ar.edu.itba.currencyconverter.domain.models.CurrencyConversionResult;
 import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
 import ar.edu.itba.currencyconverter.domain.models.MonetaryValue;
 import ar.edu.itba.currencyconverter.domain.usecase.CurrencyConverterImpl;
@@ -35,8 +36,8 @@ public class CurrencyConverterIT extends IntegrationTest {
 
         final CurrencyType eur = new CurrencyType("EUR");
         final CurrencyType usd = new CurrencyType("USD");
-        MonetaryValue result = currencyConverter.convert(eur, usd, new MonetaryValue("100"));
+        CurrencyConversionResult result = currencyConverter.convert(eur, usd, new MonetaryValue("100"));
 
-        assertThat(result, is(new MonetaryValue("113.32")));
+        assertThat(result.toMoney().get(usd).amount().value(), is(new MonetaryValue("113.32")));
     }
 }

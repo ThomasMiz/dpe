@@ -17,35 +17,36 @@ public class CurrencyConverterImpl implements CurrencyConverter {
     private final CurrencyExchangeService currencyExchangeService;
 
     @Override
-    public MonetaryValue convert(final CurrencyType fromCurrency, final CurrencyType toCurrency, final MonetaryValue amount) {
-        return convert(fromCurrency, Set.of(toCurrency), amount).get(toCurrency);
+    public CurrencyConversionResult convert(final CurrencyType fromCurrency, final CurrencyType toCurrency, final MonetaryValue amount) {
+        return convert(fromCurrency, Set.of(toCurrency), amount);
     }
 
     @Override
-    public Map<CurrencyType, MonetaryValue> convert(final CurrencyType fromCurrency, final Set<CurrencyType> toCurrencies, final MonetaryValue amount) {
-        return convertWithRate(fromCurrency, toCurrencies, amount).entrySet().stream().collect(Collectors.toMap(
-                Map.Entry::getKey,
-                entry -> entry.getValue().amount()
-        ));
+    public CurrencyConversionResult convert(final CurrencyType fromCurrency, final Set<CurrencyType> toCurrencies, final MonetaryValue amount) {
+        return convertWithRate(fromCurrency, toCurrencies, amount);
     }
 
     @Override
-    public Map<CurrencyType, MonetaryValue> convertHistorical(CurrencyType fromCurrency, Set<CurrencyType> toCurrencies, LocalDate date, MonetaryValue amount) {
+    public CurrencyConversionResult convertHistorical(CurrencyType fromCurrency, Set<CurrencyType> toCurrencies, LocalDate date, MonetaryValue amount) {
         Map<CurrencyType, DatedExchangeRate> exchangeRates = currencyExchangeService.historicalRate(fromCurrency, toCurrencies, date);
 
-        return toCurrencies.stream().collect(Collectors.toMap(
-                c -> c,
-                c -> amount.multiply(exchangeRates.get(c).exchangeRate().rate())
-        ));
+        final var toCurrenciesResult = toCurrencies.stream()
+                .collect(Collectors.toMap(c -> c, c -> new MoneyWithRate(new CurrencyValue(amount.multiply(exchangeRates.get(c).exchangeRate().rate()), c), exchangeRates.get(c).exchangeRate().rate())));
+
+        final var fromCurrencyValue = new CurrencyValue(amount, fromCurrency);
+
+        return new CurrencyConversionResult(fromCurrencyValue, toCurrenciesResult, date);
     }
 
     @Override
-    public Map<CurrencyType, MoneyWithRate> convertWithRate(CurrencyType fromCurrency, Set<CurrencyType> toCurrencies, MonetaryValue amount) {
+    public CurrencyConversionResult convertWithRate(CurrencyType fromCurrency, Set<CurrencyType> toCurrencies, MonetaryValue amount) {
         Map<CurrencyType, ExchangeRate> exchangeRates = currencyExchangeService.convert(fromCurrency, toCurrencies);
 
-        return toCurrencies.stream().collect(Collectors.toMap(
-                c -> c,
-                c -> new MoneyWithRate(amount.multiply(exchangeRates.get(c).rate()), exchangeRates.get(c).rate())
-        ));
+        final var toCurrenciesResult = toCurrencies.stream()
+                .collect(Collectors.toMap(c -> c, c -> new MoneyWithRate(new CurrencyValue(amount.multiply(exchangeRates.get(c).rate()), c), exchangeRates.get(c).rate())));
+
+        final var fromCurrencyValue = new CurrencyValue(amount, fromCurrency);
+
+        return new CurrencyConversionResult(fromCurrencyValue, toCurrenciesResult, LocalDate.now());
     }
 }

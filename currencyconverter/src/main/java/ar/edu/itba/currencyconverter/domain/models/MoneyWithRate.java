@@ -12,6 +12,6 @@ import lombok.experimental.Accessors;
 @RequiredArgsConstructor
 @Accessors(fluent = true)
 public class MoneyWithRate {
-    private final MonetaryValue amount;
+    private final CurrencyValue amount;
     private final double rate;
 }
