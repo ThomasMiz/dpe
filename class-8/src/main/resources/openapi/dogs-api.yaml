@@ -5,7 +5,7 @@ info:
   description: API for managing dog resources. Allows retrieving the list of dogs, creating new dogs, getting details of a specific dog, updating it, and deleting it.
 
 servers:
-  - url: /api
+  - url: http://localhost:10856/api
 
 paths:
   /dogs:
