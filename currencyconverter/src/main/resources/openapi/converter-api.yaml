@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info:
+  title: Currency Conversion API
+  description: Converts a specified amount from one currency to one or more target currencies.
+  version: 1.0.0
+
+paths:
+  /convert:
+    get:
+      summary: Convert a currency amount to one or multiple target currencies
+      operationId: convertCurrency
+      parameters:
+        - name: from
+          in: query
+          description: Source currency code
+          required: true
+          schema:
+            type: string
+            example: EUR
+        - name: to
+          in: query
+          description: Comma-separated list of target currency codes
+          required: true
+          schema:
+            type: string
+            example: USD,JPY,ARS
+        - name: amount
+          in: query
+          description: Amount to convert
+          required: true
+          schema:
+            type: number
+            format: float
+            example: 100.00
+      responses:
+        '200':
+          description: Conversion result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  amount:
+                    type: number
+                    format: float
+                    example: 100.00
+                  conversions:
+                    type: object
+                    additionalProperties:
+                      type: number
+                      format: float
+                    example:
+                      USD: 105.00
+                      JPY: 1000.00
+                      ARS: 12798497948.00
+                  date:
+                    type: string
+                    format: date
+                    example: "2000-03-28"
+        '400':
+          description: Invalid request (e.g. missing or malformed parameters)
+        '500':
+          description: Internal server error
