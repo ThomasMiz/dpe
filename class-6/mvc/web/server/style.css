@@ -1,0 +1,48 @@
+    <link rel="stylesheet" href="styles.css"> <!- Link to the CSS file -->
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background-color: #e9ecef; /* Light gray background */
+        margin: 0;
+    }
+    
+    .container {
+        background-color: #fff;
+        border-radius: 12px; /* More rounded corners */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Softer shadow */
+        padding: 40px; /* More padding */
+        text-align: center;
+    }
+    
+    h1 {
+        color: #495057; /* Darker gray heading */
+        margin-bottom: 30px;
+    }
+    
+    #userInfo {
+        font-size: 1.5em; /* Slightly larger font */
+        color: #343a40; /* Darker text */
+        margin-bottom: 20px;
+    }
+    
+    #userInfo h2 {
+        color: #008080; /* Teal heading */
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+    
+    #userInfo p {
+        margin-top: 8px;
+        margin-bottom: 0;
+    }
+
+    #statusLabel {
+        margin-top: 30px;
+        padding: 12px 24px;
+        border-radius: 8px; /* More rounded */
+        font-weight: bold;
+        transition: background-color 0.

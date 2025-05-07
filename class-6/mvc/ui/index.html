@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple MVC Counter Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="counter-container">
+        <div id="counter">Counter: 0</div>
+    </div>
+    <button id="incrementBtn">Increment</button>
+
+    <script src="js/CounterModel.js"></script>
+    <script src="js/CounterView.js"></script>
+    <script src="js/MatchCounterView.js"></script>
+    <script src="js/CounterController.js"></script>
+    <script>
+        const model = new CounterModel();
+        const view = new CounterView(model);
+        const matchView = new MatchCounterView(model);
+        const controller = new CounterController(model);
+
+        console.log(`Initial Counter (Model): ${model.getCount()}`);
+    </script>
+</body>
+</html>
