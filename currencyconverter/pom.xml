@@ -219,6 +219,10 @@
                             <inputSpec>${project.basedir}/src/main/resources/openapi/converter-api.yaml</inputSpec>
                             <modelPackage>ar.edu.itba.currencyconverter.domain</modelPackage>
                             <output>${project.build.directory}/generated-sources/openapi</output>
+                            <typeMappings>
+                                <typeMapping>float=java.math.BigDecimal</typeMapping>
+                                <typeMapping>double=java.math.BigDecimal</typeMapping>
+                            </typeMappings>
                         </configuration>
                         <goals>
                             <goal>generate</goal>

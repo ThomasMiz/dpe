@@ -1,0 +1,44 @@
+package ar.edu.itba.currencyconverter.adapter.driving;
+
+import ar.edu.itba.currencyconverter.api.ConvertApi;
+import ar.edu.itba.currencyconverter.domain.ConvertCurrency200Response;
+import ar.edu.itba.currencyconverter.domain.models.CurrencyConversionResult;
+import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.models.MonetaryValue;
+import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.math.BigDecimal;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+@RestController
+@RequiredArgsConstructor
+public class CurrencyConverterController implements ConvertApi {
+    private final CurrencyConverter currencyConverter;
+
+    @Override
+    public ResponseEntity<ConvertCurrency200Response> convertCurrency(String from, String to, BigDecimal amount) {
+        CurrencyType currencyFrom = new CurrencyType(from);
+        Set<CurrencyType> currencyTo = Arrays.stream(to.split(",")).map(CurrencyType::new).collect(Collectors.toSet());
+        MonetaryValue moneyAmount = new MonetaryValue(amount);
+
+        CurrencyConversionResult conversionResult = currencyConverter.convert(currencyFrom, currencyTo, moneyAmount);
+
+        Map<String, BigDecimal> conversions = conversionResult.toMoney().entrySet().stream().collect(Collectors.toMap(
+                entry -> entry.getKey().toString(),
+                entry -> entry.getValue().amount().value().amount()
+        ));
+
+        ConvertCurrency200Response response = new ConvertCurrency200Response()
+                .amount(amount)
+                .date(conversionResult.date())
+                .conversions(conversions);
+
+        return ResponseEntity.ok(response);
+    }
+}
