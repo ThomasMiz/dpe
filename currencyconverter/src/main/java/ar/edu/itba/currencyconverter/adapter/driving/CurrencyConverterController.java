@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Set;
@@ -22,12 +23,17 @@ public class CurrencyConverterController implements ConvertApi {
     private final CurrencyConverter currencyConverter;
 
     @Override
-    public ResponseEntity<ConvertCurrency200Response> convertCurrency(String from, String to, BigDecimal amount) {
+    public ResponseEntity<ConvertCurrency200Response> convertCurrency(String from, String to, BigDecimal amount, LocalDate date) {
         CurrencyType currencyFrom = new CurrencyType(from);
         Set<CurrencyType> currencyTo = Arrays.stream(to.split(",")).map(CurrencyType::new).collect(Collectors.toSet());
         MonetaryValue moneyAmount = new MonetaryValue(amount);
 
-        CurrencyConversionResult conversionResult = currencyConverter.convert(currencyFrom, currencyTo, moneyAmount);
+        CurrencyConversionResult conversionResult;
+        if (date == null) {
+            conversionResult = currencyConverter.convert(currencyFrom, currencyTo, moneyAmount);
+        } else {
+            conversionResult = currencyConverter.convertHistorical(currencyFrom, currencyTo, date, moneyAmount);
+        }
 
         Map<String, BigDecimal> conversions = conversionResult.conversions().entrySet().stream().collect(Collectors.toMap(
                 entry -> entry.getKey().toString(),

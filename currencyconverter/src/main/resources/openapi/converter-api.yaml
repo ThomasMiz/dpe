@@ -35,6 +35,14 @@ paths:
             type: number
             format: float
             example: 100.00
+        - name: date
+          in: query
+          description: Date for the conversion rate, for historical conversion
+          required: false
+          schema:
+            type: string
+            format: date
+            example: "2000-03-28"
       responses:
         '200':
           description: Conversion result
