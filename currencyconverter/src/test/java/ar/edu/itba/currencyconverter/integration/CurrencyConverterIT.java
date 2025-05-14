@@ -15,6 +15,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.util.Set;
+
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 
@@ -36,8 +38,8 @@ public class CurrencyConverterIT extends IntegrationTest {
 
         final CurrencyType eur = new CurrencyType("EUR");
         final CurrencyType usd = new CurrencyType("USD");
-        CurrencyConversionResult result = currencyConverter.convert(eur, usd, new MonetaryValue("100"));
+        CurrencyConversionResult result = currencyConverter.convert(eur, Set.of(usd), new MonetaryValue("100"));
 
-        assertThat(result.toMoney().get(usd).amount().value(), is(new MonetaryValue("113.32")));
+        assertThat(result.conversions().get(usd).amount(), is(new MonetaryValue("113.32")));
     }
 }

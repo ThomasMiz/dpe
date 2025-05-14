@@ -29,9 +29,9 @@ public class CurrencyConverterController implements ConvertApi {
 
         CurrencyConversionResult conversionResult = currencyConverter.convert(currencyFrom, currencyTo, moneyAmount);
 
-        Map<String, BigDecimal> conversions = conversionResult.toMoney().entrySet().stream().collect(Collectors.toMap(
+        Map<String, BigDecimal> conversions = conversionResult.conversions().entrySet().stream().collect(Collectors.toMap(
                 entry -> entry.getKey().toString(),
-                entry -> entry.getValue().amount().value().amount()
+                entry -> entry.getValue().amount().amount()
         ));
 
         ConvertCurrency200Response response = new ConvertCurrency200Response()

@@ -1,7 +1,6 @@
 package ar.edu.itba.currencyconverter.domain.models;
 
 import lombok.EqualsAndHashCode;
-import lombok.Generated;
 import lombok.Getter;
 
 @Getter
@@ -14,7 +13,6 @@ public class CurrencyType {
     }
 
     @Override
-    @Generated
     public String toString() {
         return name;
     }
