@@ -1,15 +1,16 @@
 package ar.edu.itba.currencyconverter.domain.usecase;
 
 import ar.edu.itba.currencyconverter.domain.models.*;
+import ar.edu.itba.currencyconverter.domain.money.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.money.CurrencyValue;
+import ar.edu.itba.currencyconverter.domain.money.MonetaryValue;
 import ar.edu.itba.currencyconverter.port.driven.CurrencyExchangeService;
 import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Map;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
@@ -33,16 +34,21 @@ public class CurrencyConverterImpl implements CurrencyConverter {
     }
 
     @Override
-    public CurrencyConversionResult convertHistorical(CurrencyType fromCurrency, Set<CurrencyType> toCurrencies, LocalDate date, MonetaryValue amount) {
-        Map<CurrencyType, DatedExchangeRate> exchangeRates = currencyExchangeService.historicalRate(fromCurrency, toCurrencies, date);
+    public CurrencyConversionResult convertHistorical(HistoricalExchangeCurrencyRequest request) {
+        Map<CurrencyType, DatedExchangeRate> exchangeRates = currencyExchangeService.historicalRate(
+                request.currencyRequest().fromCurrency(),
+                request.currencyRequest().toCurrencies(),
+                request.date()
+        );
 
-        final var toCurrenciesResult = toCurrencies.stream().collect(Collectors.toMap(
+        MonetaryValue amount = request.currencyRequest().amount();
+        final var toCurrenciesResult = request.currencyRequest().toCurrencies().stream().collect(Collectors.toMap(
                 c -> c,
                 c -> new MoneyWithRate(amount.multiply(exchangeRates.get(c).exchangeRate().rate()), exchangeRates.get(c).exchangeRate().rate()))
         );
 
-        final var fromCurrencyValue = new CurrencyValue(amount, fromCurrency);
+        final var fromCurrencyValue = new CurrencyValue(amount, request.currencyRequest().fromCurrency());
 
-        return new CurrencyConversionResult(fromCurrencyValue, toCurrenciesResult, date);
+        return new CurrencyConversionResult(fromCurrencyValue, toCurrenciesResult, request.date());
     }
 }

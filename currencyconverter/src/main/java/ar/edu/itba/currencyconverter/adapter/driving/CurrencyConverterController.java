@@ -3,9 +3,10 @@ package ar.edu.itba.currencyconverter.adapter.driving;
 import ar.edu.itba.currencyconverter.api.ConvertApi;
 import ar.edu.itba.currencyconverter.domain.ConvertCurrency200Response;
 import ar.edu.itba.currencyconverter.domain.models.CurrencyConversionResult;
-import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
 import ar.edu.itba.currencyconverter.domain.models.ExchangeCurrencyRequest;
-import ar.edu.itba.currencyconverter.domain.models.MonetaryValue;
+import ar.edu.itba.currencyconverter.domain.models.HistoricalExchangeCurrencyRequest;
+import ar.edu.itba.currencyconverter.domain.money.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.money.MonetaryValue;
 import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -33,7 +34,7 @@ public class CurrencyConverterController implements ConvertApi {
         if (date == null) {
             conversionResult = currencyConverter.convert(new ExchangeCurrencyRequest(currencyFrom, currencyTo, moneyAmount));
         } else {
-            conversionResult = currencyConverter.convertHistorical(currencyFrom, currencyTo, date, moneyAmount);
+            conversionResult = currencyConverter.convertHistorical(new HistoricalExchangeCurrencyRequest(currencyFrom, currencyTo, moneyAmount, date));
         }
 
         Map<String, BigDecimal> conversions = conversionResult.conversions().entrySet().stream().collect(Collectors.toMap(

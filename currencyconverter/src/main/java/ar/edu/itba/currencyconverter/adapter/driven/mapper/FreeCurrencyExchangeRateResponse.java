@@ -1,6 +1,6 @@
 package ar.edu.itba.currencyconverter.adapter.driven.mapper;
 
-import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.money.CurrencyType;
 import ar.edu.itba.currencyconverter.domain.models.ExchangeRate;
 import lombok.AllArgsConstructor;
 import lombok.Setter;

@@ -3,7 +3,7 @@ package ar.edu.itba.currencyconverter.adapter.driven;
 import ar.edu.itba.currencyconverter.adapter.driven.mapper.FreeCurrencyExchangeRateResponse;
 import ar.edu.itba.currencyconverter.adapter.driven.mapper.FreecurrencyHistoricalRateResponse;
 import ar.edu.itba.currencyconverter.config.ExchangeApiConfig;
-import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.money.CurrencyType;
 import ar.edu.itba.currencyconverter.domain.models.DatedExchangeRate;
 import ar.edu.itba.currencyconverter.domain.models.ExchangeRate;
 import ar.edu.itba.currencyconverter.infrastructure.http.HttpClient;

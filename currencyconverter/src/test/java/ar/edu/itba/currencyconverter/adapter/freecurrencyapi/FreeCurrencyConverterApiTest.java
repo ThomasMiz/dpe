@@ -4,7 +4,7 @@ import ar.edu.itba.currencyconverter.adapter.driven.FreeCurrencyExchangeApiServi
 import ar.edu.itba.currencyconverter.adapter.driven.mapper.FreecurrencyHistoricalRateResponse;
 import ar.edu.itba.currencyconverter.adapter.driven.mapper.FreeCurrencyExchangeRateResponse;
 import ar.edu.itba.currencyconverter.config.ExchangeApiConfig;
-import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.money.CurrencyType;
 import ar.edu.itba.currencyconverter.infrastructure.http.HttpClient;
 import ar.edu.itba.currencyconverter.infrastructure.http.HttpResponse;
 import org.junit.jupiter.api.BeforeEach;

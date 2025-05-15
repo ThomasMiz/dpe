@@ -1,5 +1,6 @@
 package ar.edu.itba.currencyconverter.domain.models;
 
+import ar.edu.itba.currencyconverter.domain.money.CurrencyType;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

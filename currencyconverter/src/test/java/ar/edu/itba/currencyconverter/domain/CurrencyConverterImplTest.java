@@ -1,6 +1,8 @@
 package ar.edu.itba.currencyconverter.domain;
 
 import ar.edu.itba.currencyconverter.domain.models.*;
+import ar.edu.itba.currencyconverter.domain.money.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.money.MonetaryValue;
 import ar.edu.itba.currencyconverter.domain.usecase.CurrencyConverterImpl;
 import ar.edu.itba.currencyconverter.port.driven.CurrencyExchangeService;
 import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
@@ -84,7 +86,7 @@ class CurrencyConverterImplTest {
         final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService);
 
         // When
-        final CurrencyConversionResult result = converter.convertHistorical(eur, Set.of(usd), date, new MonetaryValue("100"));
+        final CurrencyConversionResult result = converter.convertHistorical(new HistoricalExchangeCurrencyRequest(eur, Set.of(usd), new MonetaryValue("100"), date));
 
         // Then
         assertThat(result.conversions().get(usd).amount(), is(new MonetaryValue("102.00")));
@@ -102,7 +104,7 @@ class CurrencyConverterImplTest {
         final var converter = new CurrencyConverterImpl(currencyExchangeService);
 
         // When
-        final CurrencyConversionResult result = converter.convertHistorical(eur, Set.of(usd, jpy), date, new MonetaryValue("100"));
+        final CurrencyConversionResult result = converter.convertHistorical(new HistoricalExchangeCurrencyRequest(eur, Set.of(usd, jpy), new MonetaryValue("100"), date));
 
         // Then
         assertThat(result.conversions().get(usd).amount(), is(new MonetaryValue("103")));

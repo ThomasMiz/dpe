@@ -1,6 +1,6 @@
 package ar.edu.itba.currencyconverter.port.driven;
 
-import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.money.CurrencyType;
 import ar.edu.itba.currencyconverter.domain.models.DatedExchangeRate;
 import ar.edu.itba.currencyconverter.domain.models.ExchangeRate;
 
