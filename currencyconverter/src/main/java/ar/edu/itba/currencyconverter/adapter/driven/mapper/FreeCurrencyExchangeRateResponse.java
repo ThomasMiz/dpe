@@ -11,11 +11,11 @@ import java.util.stream.Collectors;
 
 @Setter
 @AllArgsConstructor
-public class ExchangeRateResponse {
+public class FreeCurrencyExchangeRateResponse {
     private Map<String, Double> data;
 
-    public static ExchangeRateResponse empty(final Collection<CurrencyType> toCurrencies) {
-        return new ExchangeRateResponse(toCurrencies.stream().collect(Collectors.toMap(
+    public static FreeCurrencyExchangeRateResponse empty(final Collection<CurrencyType> toCurrencies) {
+        return new FreeCurrencyExchangeRateResponse(toCurrencies.stream().collect(Collectors.toMap(
                 CurrencyType::getName,
                 ct -> 0.0
         )));

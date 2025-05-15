@@ -6,6 +6,7 @@ import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Map;
 import java.util.Set;
@@ -17,15 +18,16 @@ public class CurrencyConverterImpl implements CurrencyConverter {
     private final CurrencyExchangeService currencyExchangeService;
 
     @Override
-    public CurrencyConversionResult convert(CurrencyType fromCurrency, Set<CurrencyType> toCurrencies, MonetaryValue amount) {
-        Map<CurrencyType, ExchangeRate> exchangeRates = currencyExchangeService.convert(fromCurrency, toCurrencies);
+    public CurrencyConversionResult convert(ExchangeCurrencyRequest request) {
+        Map<CurrencyType, ExchangeRate> exchangeRates = currencyExchangeService.convert(request.fromCurrency(), request.toCurrencies());
 
-        final var toCurrenciesResult = toCurrencies.stream().collect(Collectors.toMap(
+        MonetaryValue amount = request.amount();
+        final var toCurrenciesResult = request.toCurrencies().stream().collect(Collectors.toMap(
                 c -> c,
                 c -> new MoneyWithRate(amount.multiply(exchangeRates.get(c).rate()), exchangeRates.get(c).rate()))
         );
 
-        final var fromCurrencyValue = new CurrencyValue(amount, fromCurrency);
+        final var fromCurrencyValue = new CurrencyValue(amount, request.fromCurrency());
 
         return new CurrencyConversionResult(fromCurrencyValue, toCurrenciesResult, LocalDate.now());
     }

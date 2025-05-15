@@ -4,6 +4,7 @@ import ar.edu.itba.currencyconverter.api.ConvertApi;
 import ar.edu.itba.currencyconverter.domain.ConvertCurrency200Response;
 import ar.edu.itba.currencyconverter.domain.models.CurrencyConversionResult;
 import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.models.ExchangeCurrencyRequest;
 import ar.edu.itba.currencyconverter.domain.models.MonetaryValue;
 import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
 import lombok.RequiredArgsConstructor;
@@ -30,7 +31,7 @@ public class CurrencyConverterController implements ConvertApi {
 
         CurrencyConversionResult conversionResult;
         if (date == null) {
-            conversionResult = currencyConverter.convert(currencyFrom, currencyTo, moneyAmount);
+            conversionResult = currencyConverter.convert(new ExchangeCurrencyRequest(currencyFrom, currencyTo, moneyAmount));
         } else {
             conversionResult = currencyConverter.convertHistorical(currencyFrom, currencyTo, date, moneyAmount);
         }

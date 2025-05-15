@@ -1,8 +1,9 @@
 package ar.edu.itba.currencyconverter.application;
 
-import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
 import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
+import ar.edu.itba.currencyconverter.domain.models.ExchangeCurrencyRequest;
 import ar.edu.itba.currencyconverter.domain.models.MonetaryValue;
+import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.ComponentScan;
@@ -22,7 +23,7 @@ public class Application {
 
         final CurrencyConverter currencyConverter = context.getBean(CurrencyConverter.class);
 
-        final var convertedAmount = currencyConverter.convert(usd, Set.of(eur, jpy), new MonetaryValue("100"));
+        final var convertedAmount = currencyConverter.convert(new ExchangeCurrencyRequest(usd, Set.of(eur, jpy), new MonetaryValue("100")));
         System.out.println("Converted amount: " + convertedAmount);
 
         final var historicalRate = currencyConverter.convertHistorical(usd, Set.of(eur, jpy),

@@ -2,8 +2,8 @@ package ar.edu.itba.currencyconverter.domain;
 
 import ar.edu.itba.currencyconverter.domain.models.*;
 import ar.edu.itba.currencyconverter.domain.usecase.CurrencyConverterImpl;
-import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
 import ar.edu.itba.currencyconverter.port.driven.CurrencyExchangeService;
+import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -34,7 +34,7 @@ class CurrencyConverterImplTest {
         final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService);
 
         // When
-        final CurrencyConversionResult result = converter.convert(eur, Set.of(usd), new MonetaryValue("100"));
+        final CurrencyConversionResult result = converter.convert(new ExchangeCurrencyRequest(eur, Set.of(usd), new MonetaryValue("100")));
 
         // Then
         assertThat(result.conversions().get(usd).amount(), is(MonetaryValue.ZERO));
@@ -48,7 +48,7 @@ class CurrencyConverterImplTest {
         final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService);
 
         // When
-        final CurrencyConversionResult result = converter.convert(eur, Set.of(usd), new MonetaryValue("100"));
+        final CurrencyConversionResult result = converter.convert(new ExchangeCurrencyRequest(eur, Set.of(usd), new MonetaryValue("100")));
 
         // Then
         assertThat(result.conversions().get(usd).amount(), is(new MonetaryValue("102.00")));
@@ -65,7 +65,7 @@ class CurrencyConverterImplTest {
         final var converter = new CurrencyConverterImpl(currencyExchangeService);
 
         // When
-        final CurrencyConversionResult result = converter.convert(eur, Set.of(usd, jpy), new MonetaryValue("100"));
+        final CurrencyConversionResult result = converter.convert(new ExchangeCurrencyRequest(eur, Set.of(usd, jpy), new MonetaryValue("100")));
 
         // Then
         assertThat(result.conversions().get(usd).amount(), is(new MonetaryValue("103")));
@@ -108,7 +108,6 @@ class CurrencyConverterImplTest {
         assertThat(result.conversions().get(usd).amount(), is(new MonetaryValue("103")));
         assertThat(result.conversions().get(jpy).amount(), is(new MonetaryValue("42000")));
         assertThat(result.conversions().size(), is(2));
-
     }
 
     @Test
@@ -122,13 +121,14 @@ class CurrencyConverterImplTest {
         final var converter = new CurrencyConverterImpl(currencyExchangeService);
 
         // When
-        final CurrencyConversionResult result = converter.convert(eur, Set.of(usd, jpy), new MonetaryValue("100"));
+        final CurrencyConversionResult result = converter.convert(new ExchangeCurrencyRequest(eur, Set.of(usd, jpy), new MonetaryValue("100")));
 
         // Then
         assertThat(result.conversions().get(usd).amount(), is(new MonetaryValue("103")));
         assertThat(result.conversions().get(jpy).amount(), is(new MonetaryValue("42000")));
         assertThat(result.conversions().size(), is(2));
     }
+
     @Test
     void testAdd() {
         MonetaryValue a = new MonetaryValue("10.00");
@@ -162,4 +162,5 @@ class CurrencyConverterImplTest {
         MonetaryValue result = a.multiply(4.0);
 
         assertThat(result, is(new MonetaryValue("10.00")));
-    }}
+    }
+}

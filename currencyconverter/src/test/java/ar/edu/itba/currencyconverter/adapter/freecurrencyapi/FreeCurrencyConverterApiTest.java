@@ -1,8 +1,8 @@
 package ar.edu.itba.currencyconverter.adapter.freecurrencyapi;
 
 import ar.edu.itba.currencyconverter.adapter.driven.FreeCurrencyExchangeApiService;
-import ar.edu.itba.currencyconverter.adapter.driven.HistoricalRateResponse;
-import ar.edu.itba.currencyconverter.adapter.driven.mapper.ExchangeRateResponse;
+import ar.edu.itba.currencyconverter.adapter.driven.mapper.FreecurrencyHistoricalRateResponse;
+import ar.edu.itba.currencyconverter.adapter.driven.mapper.FreeCurrencyExchangeRateResponse;
 import ar.edu.itba.currencyconverter.config.ExchangeApiConfig;
 import ar.edu.itba.currencyconverter.domain.models.CurrencyType;
 import ar.edu.itba.currencyconverter.infrastructure.http.HttpClient;
@@ -44,7 +44,7 @@ class FreeCurrencyConverterApiTest {
     @Test
     void givenTheRequestFailsThenTheConversionShouldReturnEmptyRates() {
         // Given
-        when(this.mockClient.get(any())).thenReturn(HttpResponse.error(ExchangeRateResponse.empty(Set.of(eur, jpy)), "Error"));
+        when(this.mockClient.get(any())).thenReturn(HttpResponse.error(FreeCurrencyExchangeRateResponse.empty(Set.of(eur, jpy)), "Error"));
         final var service = new FreeCurrencyExchangeApiService(this.mockClient, this.apiConfig);
 
         // When
@@ -67,7 +67,7 @@ class FreeCurrencyConverterApiTest {
 
         when(this.mockClient.get(any()))
                 .thenReturn(HttpResponse.builder()
-                        .data(new ExchangeRateResponse(rateData))
+                        .data(new FreeCurrencyExchangeRateResponse(rateData))
                         .statusCode(200)
                         .statusMessage("OK")
                         .build());
@@ -95,7 +95,7 @@ class FreeCurrencyConverterApiTest {
 
         when(this.mockClient.get(any()))
                 .thenReturn(HttpResponse.builder()
-                        .data(new ExchangeRateResponse(rateData))
+                        .data(new FreeCurrencyExchangeRateResponse(rateData))
                         .statusCode(200)
                         .statusMessage("OK")
                         .build());
@@ -124,7 +124,7 @@ class FreeCurrencyConverterApiTest {
 
         when(this.mockClient.get(any()))
                 .thenReturn(HttpResponse.builder()
-                        .data(new ExchangeRateResponse(rateData))
+                        .data(new FreeCurrencyExchangeRateResponse(rateData))
                         .statusCode(200)
                         .statusMessage("OK")
                         .build());
@@ -147,7 +147,7 @@ class FreeCurrencyConverterApiTest {
         // Given
         LocalDate testDate = LocalDate.of(2023, 5, 15);
         when(this.mockClient.get(any())).thenReturn(HttpResponse.error(
-                HistoricalRateResponse.empty(usd, Set.of(eur, jpy), testDate),
+                FreecurrencyHistoricalRateResponse.empty(usd, Set.of(eur, jpy), testDate),
                 "Error"));
 
         final var service = new FreeCurrencyExchangeApiService(this.mockClient, this.apiConfig);
@@ -178,7 +178,7 @@ class FreeCurrencyConverterApiTest {
 
         when(this.mockClient.get(any()))
                 .thenReturn(HttpResponse.builder()
-                        .data(new HistoricalRateResponse(historicalData))
+                        .data(new FreecurrencyHistoricalRateResponse(historicalData))
                         .statusCode(200)
                         .statusMessage("OK")
                         .build());
@@ -210,7 +210,7 @@ class FreeCurrencyConverterApiTest {
 
         when(this.mockClient.get(any()))
                 .thenReturn(HttpResponse.builder()
-                        .data(new HistoricalRateResponse(historicalData))
+                        .data(new FreecurrencyHistoricalRateResponse(historicalData))
                         .statusCode(200)
                         .statusMessage("OK")
                         .build());
@@ -243,7 +243,7 @@ class FreeCurrencyConverterApiTest {
 
         when(this.mockClient.get(any()))
                 .thenReturn(HttpResponse.builder()
-                        .data(new HistoricalRateResponse(historicalData))
+                        .data(new FreecurrencyHistoricalRateResponse(historicalData))
                         .statusCode(200)
                         .statusMessage("OK")
                         .build());
