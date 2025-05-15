@@ -7,12 +7,16 @@ import ar.edu.itba.currencyconverter.domain.money.MonetaryValue;
 import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.context.annotation.ComponentScan;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 import java.time.LocalDate;
 import java.util.Set;
 
 @SpringBootApplication
+@EnableJpaRepositories(basePackages = "ar.edu.itba.currencyconverter.infrastructure.persistence")
+@EntityScan(basePackages = "ar.edu.itba.currencyconverter.infrastructure.persistence")
 @ComponentScan(basePackages = "ar.edu.itba.currencyconverter")
 public class Application {
     public static void main(String[] args) {

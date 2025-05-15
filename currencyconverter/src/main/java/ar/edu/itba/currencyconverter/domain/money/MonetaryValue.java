@@ -24,6 +24,10 @@ public class MonetaryValue {
         this.amount = amount.setScale(2, RoundingMode.HALF_UP);
     }
 
+    public MonetaryValue(final double amount) {
+        this(new BigDecimal(amount));
+    }
+
     public MonetaryValue add(final MonetaryValue other) {
         return new MonetaryValue(amount.add(other.amount));
     }

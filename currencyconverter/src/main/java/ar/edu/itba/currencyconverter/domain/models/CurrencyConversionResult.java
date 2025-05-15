@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.util.Map;
 
 public record CurrencyConversionResult(
-        CurrencyValue fromCurrencyValue,
+        CurrencyValue from,
         Map<CurrencyType, MoneyWithRate> conversions,
         LocalDate date
 ) {}

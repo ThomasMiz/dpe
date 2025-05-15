@@ -1,8 +1,12 @@
 package ar.edu.itba.currencyconverter.domain.repository;
 
-import ar.edu.itba.currencyconverter.domain.models.ConversionHistory;
+import ar.edu.itba.currencyconverter.domain.models.CurrencyConversionResult;
+
+import java.util.List;
 
 public interface ConversionHistoryRepository {
 
-    ConversionHistory getConversionHistory();
+    List<CurrencyConversionResult> getConversionHistory();
+
+    void save(CurrencyConversionResult conversionResult);
 }
