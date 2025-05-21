@@ -1,4 +1,4 @@
-package ar.edu.itba.currencyconverter.infrastructure.persistence.sql;
+package ar.edu.itba.currencyconverter.adapter.driven.sql;
 
 import ar.edu.itba.currencyconverter.domain.models.CurrencyConversionResult;
 import ar.edu.itba.currencyconverter.domain.models.MoneyWithRate;

@@ -1,4 +1,4 @@
-package ar.edu.itba.currencyconverter.domain.repository;
+package ar.edu.itba.currencyconverter.port.driven;
 
 import ar.edu.itba.currencyconverter.domain.models.CurrencyConversionResult;
 

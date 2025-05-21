@@ -4,7 +4,8 @@ import ar.edu.itba.currencyconverter.domain.models.*;
 import ar.edu.itba.currencyconverter.domain.money.CurrencyType;
 import ar.edu.itba.currencyconverter.domain.money.MonetaryValue;
 import ar.edu.itba.currencyconverter.domain.usecase.CurrencyConverterImpl;
-import ar.edu.itba.currencyconverter.port.driven.CurrencyExchangeService;
+import ar.edu.itba.currencyconverter.port.driven.ConversionHistoryRepository;
+import ar.edu.itba.currencyconverter.port.driven.CurrencyExchangeServicePort;
 import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -23,7 +24,9 @@ import static org.mockito.Mockito.when;
 class CurrencyConverterImplTest {
 
     @Mock
-    private CurrencyExchangeService currencyExchangeService;
+    private CurrencyExchangeServicePort currencyExchangeService;
+    @Mock
+    private ConversionHistoryRepository conversionHistoryRepository;
 
     private final CurrencyType usd = new CurrencyType("USD");
     private final CurrencyType eur = new CurrencyType("EUR");
@@ -33,7 +36,7 @@ class CurrencyConverterImplTest {
     void givenTheRequestFailsThenTheConversionShouldBeZero() {
         // Given
         when(currencyExchangeService.convert(eur, Set.of(usd))).thenReturn(Map.of(usd, new ExchangeRate(eur, usd, 0)));
-        final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService);
+        final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService, conversionHistoryRepository);
 
         // When
         final CurrencyConversionResult result = converter.convert(new ExchangeCurrencyRequest(eur, Set.of(usd), new MonetaryValue("100")));
@@ -46,8 +49,9 @@ class CurrencyConverterImplTest {
     void givenAValidConversionRateThenConversionShouldSucceed() {
         // Given
         when(currencyExchangeService.convert(eur, Set.of(usd))).thenReturn(Map.of(usd, new ExchangeRate(eur, usd, 1.02)));
+        //when(conversionHistoryRepository.save());
 
-        final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService);
+        final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService, conversionHistoryRepository);
 
         // When
         final CurrencyConversionResult result = converter.convert(new ExchangeCurrencyRequest(eur, Set.of(usd), new MonetaryValue("100")));
@@ -64,7 +68,7 @@ class CurrencyConverterImplTest {
                 jpy, new ExchangeRate(jpy, usd, 420)
         ));
 
-        final var converter = new CurrencyConverterImpl(currencyExchangeService);
+        final var converter = new CurrencyConverterImpl(currencyExchangeService, conversionHistoryRepository);
 
         // When
         final CurrencyConversionResult result = converter.convert(new ExchangeCurrencyRequest(eur, Set.of(usd, jpy), new MonetaryValue("100")));
@@ -83,7 +87,7 @@ class CurrencyConverterImplTest {
                 usd, new DatedExchangeRate(new ExchangeRate(eur, usd, 1.02), date)
         ));
 
-        final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService);
+        final CurrencyConverter converter = new CurrencyConverterImpl(currencyExchangeService, conversionHistoryRepository);
 
         // When
         final CurrencyConversionResult result = converter.convertHistorical(new HistoricalExchangeCurrencyRequest(eur, Set.of(usd), new MonetaryValue("100"), date));
@@ -101,7 +105,7 @@ class CurrencyConverterImplTest {
                 jpy, new DatedExchangeRate(new ExchangeRate(jpy, usd, 420), date)
         ));
 
-        final var converter = new CurrencyConverterImpl(currencyExchangeService);
+        final var converter = new CurrencyConverterImpl(currencyExchangeService, conversionHistoryRepository);
 
         // When
         final CurrencyConversionResult result = converter.convertHistorical(new HistoricalExchangeCurrencyRequest(eur, Set.of(usd, jpy), new MonetaryValue("100"), date));
@@ -120,7 +124,7 @@ class CurrencyConverterImplTest {
                 jpy, new ExchangeRate(jpy, usd, 420)
         ));
 
-        final var converter = new CurrencyConverterImpl(currencyExchangeService);
+        final var converter = new CurrencyConverterImpl(currencyExchangeService, conversionHistoryRepository);
 
         // When
         final CurrencyConversionResult result = converter.convert(new ExchangeCurrencyRequest(eur, Set.of(usd, jpy), new MonetaryValue("100")));

@@ -9,7 +9,7 @@ import ar.edu.itba.currencyconverter.domain.models.ExchangeRate;
 import ar.edu.itba.currencyconverter.infrastructure.http.HttpClient;
 import ar.edu.itba.currencyconverter.infrastructure.http.HttpRequest;
 import ar.edu.itba.currencyconverter.infrastructure.http.HttpResponse;
-import ar.edu.itba.currencyconverter.port.driven.CurrencyExchangeService;
+import ar.edu.itba.currencyconverter.port.driven.CurrencyExchangeServicePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Service
-public class FreeCurrencyExchangeApiService implements CurrencyExchangeService {
+public class FreeCurrencyExchangeApiService implements CurrencyExchangeServicePort {
     private final HttpClient httpClient;
     private final ExchangeApiConfig apiConfig;
 

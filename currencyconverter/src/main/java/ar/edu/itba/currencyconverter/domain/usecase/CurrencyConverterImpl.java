@@ -4,7 +4,8 @@ import ar.edu.itba.currencyconverter.domain.models.*;
 import ar.edu.itba.currencyconverter.domain.money.CurrencyType;
 import ar.edu.itba.currencyconverter.domain.money.CurrencyValue;
 import ar.edu.itba.currencyconverter.domain.money.MonetaryValue;
-import ar.edu.itba.currencyconverter.port.driven.CurrencyExchangeService;
+import ar.edu.itba.currencyconverter.port.driven.ConversionHistoryRepository;
+import ar.edu.itba.currencyconverter.port.driven.CurrencyExchangeServicePort;
 import ar.edu.itba.currencyconverter.port.driving.CurrencyConverter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -16,7 +17,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @Component
 public class CurrencyConverterImpl implements CurrencyConverter {
-    private final CurrencyExchangeService currencyExchangeService;
+    private final CurrencyExchangeServicePort currencyExchangeService;
+    private final ConversionHistoryRepository conversionHistoryRepository;
 
     @Override
     public CurrencyConversionResult convert(ExchangeCurrencyRequest request) {
@@ -30,7 +32,11 @@ public class CurrencyConverterImpl implements CurrencyConverter {
 
         final var fromCurrencyValue = new CurrencyValue(amount, request.fromCurrency());
 
-        return new CurrencyConversionResult(fromCurrencyValue, toCurrenciesResult, LocalDate.now());
+        final var conversionResult = new CurrencyConversionResult(fromCurrencyValue, toCurrenciesResult, LocalDate.now());
+
+        conversionHistoryRepository.save(conversionResult);
+
+        return conversionResult;
     }
 
     @Override
@@ -49,6 +55,10 @@ public class CurrencyConverterImpl implements CurrencyConverter {
 
         final var fromCurrencyValue = new CurrencyValue(amount, request.currencyRequest().fromCurrency());
 
-        return new CurrencyConversionResult(fromCurrencyValue, toCurrenciesResult, request.date());
+        final var conversionResult = new CurrencyConversionResult(fromCurrencyValue, toCurrenciesResult, request.date());
+
+        conversionHistoryRepository.save(conversionResult);
+
+        return conversionResult;
     }
 }

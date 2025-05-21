@@ -15,8 +15,8 @@ import java.time.LocalDate;
 import java.util.Set;
 
 @SpringBootApplication
-@EnableJpaRepositories(basePackages = "ar.edu.itba.currencyconverter.infrastructure.persistence")
-@EntityScan(basePackages = "ar.edu.itba.currencyconverter.infrastructure.persistence")
+@EnableJpaRepositories(basePackages = "ar.edu.itba.currencyconverter.adapter.driven.sql")
+@EntityScan(basePackages = "ar.edu.itba.currencyconverter.adapter.driven.sql")
 @ComponentScan(basePackages = "ar.edu.itba.currencyconverter")
 public class Application {
     public static void main(String[] args) {

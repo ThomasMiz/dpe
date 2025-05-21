@@ -1,7 +1,7 @@
-package ar.edu.itba.currencyconverter.infrastructure.persistence.sql;
+package ar.edu.itba.currencyconverter.adapter.driven.sql;
 
 import ar.edu.itba.currencyconverter.domain.models.CurrencyConversionResult;
-import ar.edu.itba.currencyconverter.domain.repository.ConversionHistoryRepository;
+import ar.edu.itba.currencyconverter.port.driven.ConversionHistoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 

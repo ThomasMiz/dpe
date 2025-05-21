@@ -1,4 +1,4 @@
-package ar.edu.itba.currencyconverter.infrastructure.persistence.sql;
+package ar.edu.itba.currencyconverter.adapter.driven.sql;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;

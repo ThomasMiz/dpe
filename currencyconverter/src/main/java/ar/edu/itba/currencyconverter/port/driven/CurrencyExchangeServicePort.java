@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.util.Map;
 import java.util.Set;
 
-public interface CurrencyExchangeService {
+public interface CurrencyExchangeServicePort {
 
     Map<CurrencyType, ExchangeRate> convert(final CurrencyType fromCurrency, final Set<CurrencyType> toCurrencies);
 
