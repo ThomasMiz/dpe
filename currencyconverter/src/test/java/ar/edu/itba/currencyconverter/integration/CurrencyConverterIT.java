@@ -13,6 +13,7 @@ import okhttp3.mockwebserver.MockResponse;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -40,7 +41,6 @@ public class CurrencyConverterIT extends IntegrationTest {
         final CurrencyType eur = new CurrencyType("EUR");
         final CurrencyType usd = new CurrencyType("USD");
         CurrencyConversionResult result = currencyConverter.convert(new ExchangeCurrencyRequest(eur, Set.of(usd), new MonetaryValue("100")));
-
         assertThat(result.conversions().get(usd).amount(), is(new MonetaryValue("113.32")));
     }
 }
