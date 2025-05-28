@@ -1,9 +1,9 @@
-package main;
+package edu.itba.class9.visitor.document.main;
 
-import document.Document;
-import document.ImageNode;
-import document.TableNode;
-import document.TextNode;
+import edu.itba.class9.visitor.document.Document;
+import edu.itba.class9.visitor.document.ImageNode;
+import edu.itba.class9.visitor.document.TableNode;
+import edu.itba.class9.visitor.document.TextNode;
 
 import java.nio.file.Paths;
 import java.util.Arrays;

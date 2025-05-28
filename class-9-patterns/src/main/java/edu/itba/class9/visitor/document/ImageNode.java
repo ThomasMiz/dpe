@@ -1,4 +1,4 @@
-package document;
+package edu.itba.class9.visitor.document;
 
 import java.nio.file.Path;
 

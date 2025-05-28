@@ -1,4 +1,4 @@
-package document;
+package edu.itba.class9.visitor.document;
 
 public class TextNode implements Node {
 	private final StringBuilder text;
